@@ -145,7 +145,7 @@ footer{margin-top:30px;text-align:center;font-size:13px;color:var(--soft)}
      <div class="chat" id="chat" aria-live="polite"></div>
      <form class="compose" id="compose" autocomplete="off">
       <button type="button" class="side" id="sideBtn" aria-label="Who is this message from">them</button>
-      <textarea id="msgIn" rows="1" placeholder="type a message…" aria-label="Add one message"></textarea>
+      <textarea id="msgIn" rows="1" placeholder="type or paste the whole chat…" aria-label="Add one message"></textarea>
       <button class="send" type="submit" aria-label="Add message"><svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
      </form>
      <div class="ocr hide" id="ocr"><span id="ocrTxt">Reading screenshot…</span><i><b id="ocrBar"></b></i></div>
@@ -193,6 +193,8 @@ const CATS={
  control:{name:"Control and jealousy",color:"#c76a2a"},
  effort:{name:"Low effort and mixed signals",color:"#d0a03a"},
  green:{name:"Green flags",color:"#5c9e6e"}};
+const F="(?:(?:honestly|literally|so|really|actually|just|kinda|kind of|lowkey|always|being|such|a|an|fr|genuinely|seriously|ngl|tbh|too|very|super|mad|lowkey|getting|becoming|acting|sometimes|lately|now|still|the most|this|that)\\s+){0,3}";
+const rx=s=>new RegExp(s.replace(/~/g,F));
 const R=(cat,name,w,re,why,extra={})=>({cat,name,w,re,why,who:"them",...extra});
 const RULES=[
  // ---- secrecy / cheating
@@ -267,6 +269,20 @@ const RULES=[
   "People make time for what matters to them. Constant cancelling or never locking in plans is low priority, not just a busy schedule."),
  R("effort","Non-committal answers",1,/\b(idk|i don'?t know (what|where) (we are|this is)|maybe|depends|if i'?m free|not sure|we'?ll see|possibly)\b/,
   "Vague answers keep you guessing. Clarity is a form of respect."),
+
+ // ---- broader tone rules (allow filler words like "honestly", "so", "always")
+ R("manip","Blaming you for the conflict",3,rx("\\byou'?re ~(starting|causing|making|creating|picking|looking for) (problems|drama|issues|fights?|a fight|a scene|things|stuff|it|this)|\\byou ~(always|never) (start|ruin|make|cause|pick|overthink|have to|find)|\\b(over|about) nothing\\b|\\bfor no reason\\b|\\bhere we go again\\b|\\bnot this again\\b|\\byou (love|like) (drama|to argue|arguing|to fight)"),
+  "Saying you're \"starting problems over nothing\" turns your concern into the problem. It's a form of blame-shifting: instead of answering what you asked, the conversation becomes about how difficult you are."),
+ R("manip","Twisting your question into an attack",3,rx("\\bso (now )?i can'?t (even )?|\\bwithout (reporting|asking (you|for) permission|checking in|explaining myself) (to )?(you|u)?|\\bwhat am i supposed to (do|say)|\\bi can'?t do anything (right|without)|\\bso i'?m (just )?(not allowed|supposed)|\\bdo you want me to (ask|report|tell you)|\\byou want (to know )?my every move|\\bi'?m not your (child|kid|prisoner|property)"),
+  "You asked a normal question and it got turned into \"you're controlling me\". This is classic DARVO (Deny, Attack, Reverse Victim and Offender): he becomes the victim, and you end up defending yourself instead of getting an answer."),
+ R("manip","Denying without explaining",1,rx("\\bi ~wasn'?t (ignoring|avoiding|lying|flirting|cheating|doing anything)|\\bi didn'?t (do anything|do nothing|ignore|lie)|\\bwhat did i (even )?do|\\bi was (just )?busy\\b"),
+  "Denying is normal when you really didn't do something. It becomes a flag when the facts don't match (like being \"busy\" but posting online) and he never actually explains."),
+ R("toxic","Calling you exhausting or too much",4,rx("\\byou'?re ~(exhausting|draining|annoying|too much|a lot|crazy|insane|unbearable|impossible|ridiculous|clingy|needy|embarrassing|pathetic|so much|tiring|a headache|a problem|a burden|childish|immature|toxic|psycho)|\\b(you|u) (exhaust|drain|annoy|tire) me"),
+  "Labeling you as \"exhausting\" or \"too much\" attacks who you are, not a specific behavior. Gottman calls this contempt, and it slowly teaches you to shrink your needs so you won't be a burden."),
+ R("toxic","\"I don't know why I put up with you\"",5,rx("\\bwhy i (even )?(put up with|deal with|bother with|stay with|date|am with|talk to|waste my time (on|with)) (you|u|this)|\\bput up with (you|u|this|your)|\\bi deserve better|\\byou'?re (lucky|blessed) (i|to)|\\bno one else would (date|want|put up with)"),
+  "Saying he \"puts up with\" you frames the relationship as a favor he's doing you. It's contempt, and it plants the idea that you should be grateful just to be with him."),
+ R("toxic","Demanding you apologize",3,rx("\\byou ~(should|better) (be )?(sorry|apologi[sz]e)|\\byou owe me (an )?apology|\\bapologi[sz]e (now|to me|first)|\\bsay (you'?re )?sorry"),
+  "You came with a concern and ended up being the one apologizing. When the apology always flows one way, that's a power imbalance, not a disagreement."),
  // ---- green flags
  R("green","Takes accountability",3,/\b(i was wrong|my (bad|fault)|that'?s on me|i'?m sorry (i|for|that i)|i apologi[sz]e|you'?re right|i hear you|i understand (why|how)|that'?s fair|i should(n'?t)? have|i'?ll do better|how can i (make it up|fix|help))\b/,
   "Owning mistakes without excuses is one of the strongest green flags there is."),
@@ -282,7 +298,7 @@ const RULES=[
 // your side (gentle self-reflection)
 const MINE=[
  {name:"Asking for reassurance",re:/\b(are you mad( at me)?|did i do something|are we (ok|good|okay)|do you (still )?(like|love) me|what did i do|are you (bored|tired) of me|be honest)\b/,why:"Reassurance-seeking usually means you're feeling unsure in the relationship. That feeling is information, not a flaw."},
- {name:"Over-apologizing",re:/\b(sorry (for|if) (texting|bothering|being|asking|the spam|double texting)|sorry if i (was|am|'m) (being )?(annoying|too much|clingy|a lot|weird|dramatic)|sorry sorry|i'?m sorry i'?m (so )?(annoying|clingy|a lot)|ignore me)\b/,why:"Apologizing for having normal needs is a sign you might be shrinking yourself to keep the peace."},
+ {name:"Over-apologizing",re:/\b(sorry (for|if) (texting|bothering|being|asking|the spam|double texting)|sorry if i (was|am|'m) (being )?(annoying|too much|clingy|a lot|weird|dramatic)|sorry sorry|i'?m sorry i'?m (so )?(annoying|clingy|a lot)|ignore me|^(ok(ay)?|fine|alright),? ?(i'?m )?sorry|^sorry\.?$|i'?m sorry,? (i|for))\b/,why:"Apologizing for having normal needs is a sign you might be shrinking yourself to keep the peace."},
  {name:"Chasing a reply",re:/\b(hello\?+|helloo+|\?\?+|please (answer|reply|respond|talk to me)|why aren'?t you (answering|replying|texting)|you left me on (read|delivered))\b|^\?+$/,why:"Having to chase someone for a response is draining. Notice whether you're putting in more effort than you get back."}
 ];
 const DRY=new Set(["k","kk","ok","okay","ok.","lol","lmao","ya","ye","yea","yeah","yh","ight","aight","cool","nice","bet","sure","idk","mhm","hm","hmm","wbu","hbu","wyd","nm","nun","true","fr","same","oh","ohh","word","alr","alright","yup","yep","np","ok lol","lol ok","haha","ha","k.","nothing","nm u","n u","good","fine","nothing much","chillin","chilling","ok cool","lol ok","kk","ight bet"]);
@@ -331,7 +347,7 @@ function renderChat(){
  if(!msgs.length){c.innerHTML=`<div class="empty"><h3>Who's texting you?</h3><div>Add the conversation and I'll tell you what I see.</div>
   <div class="opts">
    <button class="opt" data-a="shot"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="15" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12.5" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M8 5l1.5-2h5L16 5" stroke="currentColor" stroke-width="2"/></svg><span>Upload screenshots<small>iMessage, IG, Snap, WhatsApp</small></span></button>
-   <button class="opt" data-a="paste"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="4" width="12" height="17" rx="2" stroke="currentColor" stroke-width="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Paste the text<small>me: / him: on each line</small></span></button>
+   <button class="opt" data-a="paste"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="4" width="12" height="17" rx="2" stroke="currentColor" stroke-width="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Paste the whole chat<small>me: and them: on each line, or just paste below</small></span></button>
    <button class="opt" data-a="sample"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Try a sample chat<small>See how the read works</small></span></button>
   </div></div>`;return}
  let h="";msgs.forEach((m,i)=>{
@@ -346,7 +362,7 @@ $("chat").addEventListener("click",e=>{
  const b=e.target.closest(".b");if(b){const i=+b.dataset.i;sel=sel===i?-1:i;renderChat()}});
 function openSheet(){$("sheet").classList.remove("hide");$("pasteIn").focus()}
 $("pasteCancel").onclick=()=>$("sheet").classList.add("hide");
-$("pasteOk").onclick=()=>{const v=$("pasteIn").value.trim();if(!v)return;msgs=msgs.concat(parsePaste(v));$("pasteIn").value="";$("sheet").classList.add("hide");sel=-1;renderChat();scrollEnd()};
+$("pasteOk").onclick=()=>{const v=$("pasteIn").value.trim();if(!v)return;msgs=msgs.concat(parsePaste(v));$("pasteIn").value="";$("sheet").classList.add("hide");sel=-1;renderChat();scrollEnd();if(msgs.some(m=>m.who==="them"))$("goBtn").click()};
 $("addBtn").onclick=()=>{if(!msgs.length)return openSheet();
  const c=$("chat");const d=document.createElement("div");d.className="tools";d.style.alignSelf="center";
  d.innerHTML=`<button id="moreShot">Add screenshots</button><button id="morePaste">Paste more text</button>`;c.appendChild(d);scrollEnd();
@@ -355,7 +371,15 @@ $("swapBtn").onclick=()=>{msgs.forEach(m=>m.who=m.who==="me"?"them":"me");render
 $("clearBtn").onclick=()=>{if(!msgs.length)return;msgs=[];sel=-1;renderChat();showIntro()};
 $("name").addEventListener("input",()=>$("av").textContent=($("name").value.trim()[0]||"H").toUpperCase());
 $("sideBtn").onclick=()=>{composeSide=composeSide==="them"?"me":"them";$("sideBtn").textContent=composeSide};
-$("compose").addEventListener("submit",e=>{e.preventDefault();const v=$("msgIn").value.trim();if(!v)return;msgs.push({who:composeSide,text:v});$("msgIn").value="";renderChat();scrollEnd()});
+const LABELLED=/^\s*[^:\n]{1,24}:\s*\S/m;
+function addText(v,auto){
+ if(v.includes("\n")||LABELLED.test(v)&&/^\s*(me|you|i|them|him|her|he|she|[a-z][\w .'-]{0,20}):/im.test(v)&&v.split("\n").length>1){msgs=msgs.concat(parsePaste(v))}
+ else msgs.push({who:composeSide,text:v});
+ $("msgIn").value="";$("msgIn").style.height="";sel=-1;renderChat();scrollEnd();
+ if(auto&&msgs.some(m=>m.who==="them"))$("goBtn").click()}
+$("compose").addEventListener("submit",e=>{e.preventDefault();const v=$("msgIn").value.trim();if(v)addText(v,false)});
+$("msgIn").addEventListener("paste",e=>{const t=(e.clipboardData||window.clipboardData)?.getData("text")||"";
+ if(t.includes("\n")){e.preventDefault();addText(t.trim(),true)}});
 $("msgIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("compose").requestSubmit()}});
 $("file").addEventListener("change",async e=>{
  const files=[...e.target.files];e.target.value="";
@@ -407,9 +431,9 @@ function analyze(){
  red=Math.round(Math.max(0,Math.min(100,red)));
  // four horsemen
  const fh=(names,extra=0)=>sat(found.filter(f=>names.includes(f.name)).reduce((s,f)=>s+f.score,0)+extra,5);
- const horse={criticism:fh(["\"You always\" / \"you never\"","Comparing you to someone else"]),
-  contempt:fh(["Insults and name-calling","Mocking or contempt"]),
-  defensive:fh(["Blame-shifting (DARVO)","Getting defensive about their phone","Non-apology"]),
+ const horse={criticism:fh(["\"You always\" / \"you never\"","Comparing you to someone else","Blaming you for the conflict"]),
+  contempt:fh(["Insults and name-calling","Mocking or contempt","Calling you exhausting or too much","\"I don't know why I put up with you\"","Demanding you apologize"]),
+  defensive:fh(["Blame-shifting (DARVO)","Getting defensive about their phone","Non-apology","Twisting your question into an attack","Denying without explaining","Blaming you for the conflict"]),
   stonewall:fh(["Dry texting"],(them.filter(m=>/\b(whatever|nvm|never ?mind|forget it|leave me alone|i'?m done|don'?t (text|talk to) me|i need space|do what you want)\b/.test(m.n)).length)*2.5)};
  // attachment lean (them)
  const g=n=>found.filter(f=>n.includes(f.name)).reduce((s,f)=>s+f.score,0);
@@ -436,7 +460,7 @@ function duo(label,t,m,unit=""){const tot=(t+m)||1;const tp=Math.round(t/tot*100
  return`<span>${label}</span><div class="duo"><span class="t" style="width:${Math.max(tp,8)}%">${t}${unit}</span><span class="m" style="width:${Math.max(100-tp,8)}%">${m}${unit}</span></div>`}
 function showIntro(){location.hash="";$("panel").innerHTML=`<div class="card intro"><h2>How it works</h2><p class="sub" style="margin:0">Add a conversation on the phone, then tap <b>Read the vibes</b>.</p></div>`}
 function render(r){
- const nm=esc($("name").value.trim()||"him");
+ const nm=esc($("name").value.trim()||"him");const POS={him:"his",them:"their",her:"her",he:"his",she:"her"};const nms=POS[nm.toLowerCase()]||nm+"'s";
  const L=LEVELS.find(l=>r.red>=l[0]);
  const bad=r.found.filter(f=>f.cat!=="green").sort((a,b)=>b.score-a.score);
  const good=r.found.filter(f=>f.cat==="green").sort((a,b)=>b.score-a.score);
@@ -444,13 +468,13 @@ function render(r){
  let sum=L[3];
  if(topCats.length)sum+=` The strongest pattern is <b>${CATS[topCats[0]].name.toLowerCase()}</b>${topCats[1]?`, followed by <b>${CATS[topCats[1]].name.toLowerCase()}</b>`:""}.`;
  if(good.length)sum+=` On the bright side, ${nm} also shows ${good.slice(0,2).map(g=>g.name.toLowerCase()).join(" and ")}.`;
- if(r.low)sum+=` <i>There isn't much of ${nm}'s side here yet, so treat this as a first impression and add more messages for a sharper read.</i>`;
- let h=`<div class="card"><div class="verdict"><div class="flag" style="background:${L[2]}22">${flagSVG(L[2])}</div><div><p class="vt" style="color:${L[2]}">${L[1]}</p><div class="vs">Red flag score ${r.red}/100 · based on ${r.st.tN} of ${nm}'s messages</div><p class="vsum">${sum}</p></div></div></div>`;
+ if(r.low)sum+=` <i>There isn't much of ${nms} side here yet, so treat this as a first impression and add more messages for a sharper read.</i>`;
+ let h=`<div class="card"><div class="verdict"><div class="flag" style="background:${L[2]}22">${flagSVG(L[2])}</div><div><p class="vt" style="color:${L[2]}">${L[1]}</p><div class="vs">Red flag score ${r.red}/100 · based on ${r.st.tN} of ${nms} messages</div><p class="vsum">${sum}</p></div></div></div>`;
  if(r.safety)h+=`<div class="card safe"><h3>Your safety comes first</h3><p class="note" style="margin:0 0 8px">Some messages include threats. That's abuse, not a normal fight. Save the screenshots somewhere safe and talk to someone you trust.</p><ul class="tips"><li><b>Ontario:</b> Assaulted Women's Helpline, 24/7, free and confidential: 1-866-863-0511, or #SAFE (#7233) on Rogers, Bell, Telus and Fido</li><li><b>US:</b> love is respect: text LOVEIS to 22522 or call 1-866-331-9474</li><li>In immediate danger, call 911.</li></ul></div>`;
- h+=`<div class="card"><h2>The breakdown</h2><p class="sub">How strongly each pattern shows up in ${nm}'s messages (0 = not at all, 100 = constantly).</p>${Object.keys(CATS).map(k=>meter(CATS[k].name,r.cs[k],CATS[k].color)).join("")}</div>`;
+ h+=`<div class="card"><h2>The breakdown</h2><p class="sub">How strongly each pattern shows up in ${nms} messages (0 = not at all, 100 = constantly).</p>${Object.keys(CATS).map(k=>meter(CATS[k].name,r.cs[k],CATS[k].color)).join("")}</div>`;
  h+=`<div class="card"><h2>What I noticed</h2><p class="sub">Every flag comes with the exact messages behind it. They're outlined in red in the chat.</p>${bad.length?bad.map(f=>`<div class="ev"><div class="evh"><b>${esc(f.name)}</b><span class="pill" style="background:${CATS[f.cat].color}22;color:${CATS[f.cat].color}">${CATS[f.cat].name}</span>${f.cnt>1?`<span class="note">×${f.cnt}</span>`:""}</div>${f.quotes.map(q=>`<span class="q">${esc(q)}</span>`).join("")}<p class="why">${esc(f.why)}</p></div>`).join(""):`<p class="note" style="margin:0">No red-flag patterns showed up in these messages. That's a good sign, though texts never show the whole picture.</p>`}</div>`;
  h+=`<div class="two"><div class="card"><h3>Communication style</h3><p class="sub">Dr. John Gottman's "four horsemen": the four habits that predict a relationship falling apart.</p>${meter("Criticism",r.horse.criticism,"#c76a2a")}${meter("Contempt",r.horse.contempt,"#b5302f")}${meter("Defensiveness",r.horse.defensive,"#a63a8c")}${meter("Stonewalling",r.horse.stonewall,"#7a6a8c")}</div>
-  <div class="card"><h3>${nm}'s attachment lean</h3><p class="sub">A rough guess from texting habits only, not a diagnosis.</p>${meter("Secure",r.att.secure,"#5c9e6e")}${meter("Anxious / controlling",r.att.anx,"#e0a83c")}${meter("Avoidant / distant",r.att.avoid,"#7a8ca6")}<p class="note" style="margin:10px 0 0">${r.att.secure>=Math.max(r.att.anx,r.att.avoid)&&r.att.secure>0?"Leans secure: consistent, warm and accountable.":r.att.avoid>r.att.anx?"Leans avoidant: keeps distance, gives little, and pulls back when things get real.":r.att.anx>0?"Leans anxious or controlling: needs reassurance and tries to manage what you do.":"Not enough to tell yet."}</p></div></div>`;
+  <div class="card"><h3>${nms[0].toUpperCase()+nms.slice(1)} attachment lean</h3><p class="sub">A rough guess from texting habits only, not a diagnosis.</p>${meter("Secure",r.att.secure,"#5c9e6e")}${meter("Anxious / controlling",r.att.anx,"#e0a83c")}${meter("Avoidant / distant",r.att.avoid,"#7a8ca6")}<p class="note" style="margin:10px 0 0">${r.att.secure>=Math.max(r.att.anx,r.att.avoid)&&r.att.secure>0?"Leans secure: consistent, warm and accountable.":r.att.avoid>r.att.anx?"Leans avoidant: keeps distance, gives little, and pulls back when things get real.":r.att.anx>0?"Leans anxious or controlling: needs reassurance and tries to manage what you do.":"Not enough to tell yet."}</p></div></div>`;
  h+=`<div class="card"><h3>Effort balance</h3><div class="legend"><span><i style="background:#9d95a3"></i>${nm}</span><span><i style="background:var(--rose)"></i>You</span></div><div class="cmp">${duo("Messages",r.st.tN,r.st.mN)}${duo("Avg. words",Math.round(r.avgT),Math.round(r.avgM))}${duo("Questions asked",r.st.tQ,r.st.mQ)}${duo("Love and affection",r.st.tLove,r.st.mLove)}</div><p class="note" style="margin:12px 0 0">${r.st.mW>r.st.tW*1.8&&r.st.tN>=3?"You're doing most of the talking. Curious people ask questions back.":r.st.tQ>=r.st.mQ&&r.st.tN>=3?"He asks about you as much as you ask about him. That's balanced.":"The effort looks fairly even here."}</p></div>`;
  if(good.length)h+=`<div class="card"><h2 style="color:#5c9e6e">Green flags</h2>${good.map(f=>`<div class="ev"><div class="evh"><b>${esc(f.name)}</b>${f.cnt>1?`<span class="note">×${f.cnt}</span>`:""}</div>${f.quotes.map(q=>`<span class="q">${esc(q)}</span>`).join("")}<p class="why">${esc(f.why)}</p></div>`).join("")}</div>`;
  if(r.yours.length)h+=`<div class="card"><h2>Your side, gently</h2><p class="sub">Not to blame you, just to notice how this is making you feel and act.</p>${r.yours.map(y=>`<div class="ev"><div class="evh"><b>${esc(y.name)}</b>${y.cnt>1?`<span class="note">×${y.cnt}</span>`:""}</div>${y.quotes.map(q=>`<span class="q" style="background:var(--rose2)">${esc(q)}</span>`).join("")}<p class="why">${esc(y.why)}</p></div>`).join("")}<p class="note" style="margin:6px 0 0">${r.yAnx>=40?"You seem anxious in this chat. That often happens when someone is inconsistent, and it isn't a flaw in you.":"You seem pretty grounded in this chat."}</p></div>`;
