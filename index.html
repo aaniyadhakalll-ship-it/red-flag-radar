@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>red flag radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a best friend reading the texts with you: soft, honest, a little sassy, never cruel.
+   IDEA: the phone you hand to your friend: "look at this and tell me what you think".
+   PICTURE: a real-looking phone with the chat in bubbles; the read-out sits beside it like a friend's notes.
+   COLOUR and TYPE: blush and cream with plum ink; flag red, honey yellow and sage green only for the verdict. Playfair italic and Nunito.
+   LAYOUT: phone left, results right; stacked on phones. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbe8ec,#1d1318);--bg2:light-dark(#fff6f2,#26181f);
+ --ink:light-dark(#3b1f2b,#f6e4ea);--soft:light-dark(#86606f,#c4a2b0);
+ --rose:light-dark(#d9587a,#f08aa5);--rose2:light-dark(#f7c9d4,#5a2c3c);
+ --card:light-dark(#fffaf8,#2b1b22);--line:light-dark(#f0cfd8,#4a2d39);
+ --red:#d7263d;--yel:#e0a83c;--grn:#5c9e6e;--beige:#c9ad8f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+ background:radial-gradient(70% 50% at 10% 0%,light-dark(#ffd9e2,#3a1d29) 0%,transparent 60%),radial-gradient(60% 50% at 100% 30%,light-dark(#ffeadf,#2a1a20),transparent 60%),var(--bg);min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px) 48px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{font:italic 600 clamp(34px,5vw,48px)/1.05 "Playfair Display",Georgia,serif;margin:0;display:flex;align-items:center;gap:10px}
+h1 svg{width:.8em;height:.8em;flex:none}
+.tag{color:var(--soft);margin:6px 0 0;font-size:17px}
+.priv{font-size:13px;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;display:inline-flex;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* phone */
+.phone{width:min(380px,100%);margin:0 auto;background:#17101400;border-radius:54px;padding:12px;background:linear-gradient(145deg,#e9b9a6,#c98d7c 40%,#f1cdbd 60%,#b9806f);box-shadow:0 30px 60px light-dark(rgba(150,70,90,.25),rgba(0,0,0,.5))}
+.screen{background:light-dark(#ffffff,#0f0a0d);border-radius:43px;overflow:hidden;height:min(720px,78vh);min-height:560px;display:flex;flex-direction:column;position:relative}
+.status{display:flex;justify-content:space-between;align-items:center;padding:14px 28px 4px;font:700 14px Nunito,sans-serif;color:var(--ink)}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:30px;background:#000;border-radius:20px}
+.chathead{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 14px 10px;border-bottom:1px solid light-dark(#f1e6ea,#2a1d23);position:relative}
+.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#c9c3cc,#9d95a3);color:#fff;display:grid;place-items:center;font:700 19px Nunito}
+.nm{font-size:13px;border:0;background:transparent;color:var(--ink);text-align:center;font:600 13px Nunito;width:150px;padding:2px 6px;border-radius:8px}
+.nm:focus{outline:2px solid var(--rose2)}
+.headbtns{position:absolute;right:10px;top:8px;display:flex;gap:4px}.headbtns.l{left:10px;right:auto}
+.ib{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--rose);cursor:pointer;display:grid;place-items:center}
+.ib:hover{background:var(--rose2)}.ib svg{width:20px;height:20px}
+.chat{flex:1;overflow-y:auto;padding:12px 12px 16px;display:flex;flex-direction:column;gap:4px;scroll-behavior:smooth}
+.b{max-width:76%;padding:8px 13px;border-radius:19px;font-size:15px;line-height:1.35;word-wrap:break-word;cursor:pointer;position:relative;white-space:pre-wrap;border:0;text-align:left;font-family:inherit}
+.b.them{align-self:flex-start;background:light-dark(#e9e9eb,#262628);color:light-dark(#111,#f2f2f2);border-bottom-left-radius:6px}
+.b.me{align-self:flex-end;background:linear-gradient(180deg,#f07a98,#d9587a);color:#fff;border-bottom-right-radius:6px}
+.b.sel{outline:2px solid var(--rose);outline-offset:2px}
+.b.hit{box-shadow:0 0 0 2px var(--red)}
+.who{font-size:11px;color:var(--soft);align-self:center;margin:8px 0 2px}
+.tools{display:flex;gap:6px;justify-content:center;margin:2px 0 6px}
+.tools button{font:600 12px Nunito;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer;min-height:30px}
+.empty{margin:auto;text-align:center;padding:10px 18px;color:var(--soft)}
+.empty h3{font:italic 600 22px/1.2 "Playfair Display",serif;color:var(--ink);margin:0 0 6px}
+.empty .opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:12px 14px;cursor:pointer;font:600 15px Nunito;min-height:56px}
+.opt small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.opt svg{width:26px;height:26px;color:var(--rose);flex:none}
+.compose{display:flex;gap:6px;align-items:flex-end;padding:8px 10px 22px;border-top:1px solid light-dark(#f1e6ea,#2a1d23)}
+.side{flex:none;border:1px solid var(--line);background:var(--card);color:var(--rose);font:700 12px Nunito;border-radius:99px;height:36px;padding:0 10px;cursor:pointer}
+.compose textarea{flex:1;resize:none;border:1px solid light-dark(#ddd,#3a2a31);border-radius:18px;padding:8px 12px;font:16px Nunito;color:var(--ink);background:transparent;max-height:90px;min-height:36px;outline:none}
+.compose textarea:focus{border-color:var(--rose)}
+.send{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--rose);color:#fff;cursor:pointer;display:grid;place-items:center}
+.send svg{width:18px;height:18px}
+.sheet{position:absolute;inset:0;background:light-dark(rgba(255,250,248,.98),rgba(20,12,16,.98));display:flex;flex-direction:column;padding:56px 16px 22px;gap:10px;z-index:3}
+.sheet h3{margin:0;font:italic 600 22px "Playfair Display",serif}
+.sheet p{margin:0;font-size:13px;color:var(--soft)}
+.sheet textarea{flex:1;border:1px solid var(--line);border-radius:16px;padding:12px;font:15px/1.45 Nunito;color:var(--ink);background:var(--card);resize:none;outline:none}
+.sheet textarea:focus{border-color:var(--rose)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:700 15px Nunito;border-radius:99px;min-height:46px;padding:0 20px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.main{background:linear-gradient(180deg,#f07a98,#d4506f);color:#fff;border:0;box-shadow:0 8px 20px rgba(217,88,122,.3)}
+.btn:focus-visible,.opt:focus-visible,.b:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.analyze{display:block;width:min(380px,100%);margin:18px auto 0;font-size:17px;min-height:54px}
+.ocr{position:absolute;left:12px;right:12px;bottom:80px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--soft);z-index:2}
+.ocr i{display:block;height:5px;border-radius:3px;background:var(--rose2);margin-top:6px;overflow:hidden}.ocr i b{display:block;height:100%;background:var(--rose);width:0}
+/* results */
+.panel{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,2.5vw,26px)}
+.card h2{font:italic 600 24px/1.2 "Playfair Display",serif;margin:0 0 4px}
+.card h3{font:700 16px Nunito;margin:0 0 10px}
+.sub{color:var(--soft);font-size:14px;margin:0 0 14px}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.flag{width:104px;height:104px;border-radius:28px;display:grid;place-items:center}
+.flag svg{width:62px;height:62px}
+.vt{font:italic 600 clamp(28px,4vw,38px)/1.05 "Playfair Display",serif;margin:0}
+.vs{font:700 14px Nunito;color:var(--soft);margin-top:4px}
+.vsum{margin:10px 0 0;font-size:16px}
+.meter{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 44px;gap:12px;align-items:center;padding:7px 0}
+.meter span:first-child{font-size:14px;font-weight:600}
+.bar{height:10px;border-radius:99px;background:light-dark(#f6e3e8,#3a2630);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.meter em{font-style:normal;text-align:right;font:700 14px Nunito;font-variant-numeric:tabular-nums}
+.ev{border-top:1px solid var(--line);padding:14px 0}.ev:first-of-type{border-top:0;padding-top:4px}
+.evh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.evh b{font-size:16px}
+.pill{font:700 11px Nunito;border-radius:99px;padding:3px 10px;letter-spacing:.02em}
+.q{display:inline-block;margin:8px 6px 0 0;padding:6px 12px;border-radius:16px 16px 16px 5px;background:light-dark(#efeff1,#2a2a2d);font-size:14px;max-width:100%}
+.why{margin:8px 0 0;color:var(--soft);font-size:14.5px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.meter{grid-template-columns:minmax(0,1fr) 44px}.meter .bar{grid-column:1/-1;grid-row:2}.verdict{grid-template-columns:minmax(0,1fr)}}
+.cmp{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:8px 12px;align-items:center;font-size:14px}
+.duo{display:flex;height:22px;border-radius:99px;overflow:hidden;font:700 11px Nunito;color:#fff}
+.duo span{display:flex;align-items:center;padding:0 8px;white-space:nowrap;min-width:0}
+.duo .t{background:#9d95a3}.duo .m{background:var(--rose);justify-content:flex-end}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--soft);margin-bottom:10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+ul.tips{margin:0;padding-left:20px}ul.tips li{margin:6px 0}
+.note{font-size:14px;color:var(--soft)}
+.safe{border-color:var(--red);background:light-dark(#fff1f2,#3a1820)}
+.intro ol{margin:0;padding-left:20px}.intro li{margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;background:var(--bg2)}
+.hide{display:none!important}
+footer{margin-top:30px;text-align:center;font-size:13px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.bar b{transition:none}.chat{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div>
+   <h1><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 21V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 4h11l-2 4 2 4H5" fill="#d7263d"/></svg>red flag radar</h1>
+   <p class="tag">Paste the convo or drop the screenshots. Get the honest read.</p>
+  </div>
+  <span class="priv"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>Private: everything stays on your device</span>
+ </header>
+
+ <div class="grid">
+  <section>
+   <div class="phone">
+    <div class="screen" id="screen">
+     <div class="notch" aria-hidden="true"></div>
+     <div class="status"><span id="clock">9:41</span><span aria-hidden="true">●●● ▮</span></div>
+     <div class="chathead">
+      <div class="headbtns l"><button class="ib" id="clearBtn" aria-label="Clear the conversation" title="Clear"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="av" id="av">H</div>
+      <input class="nm" id="name" value="him" aria-label="Their name" maxlength="24">
+      <div class="headbtns">
+       <button class="ib" id="swapBtn" aria-label="Swap who sent every message" title="Swap sides"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+       <button class="ib" id="addBtn" aria-label="Add screenshots or paste text" title="Add more"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+     </div>
+     <div class="chat" id="chat" aria-live="polite"></div>
+     <form class="compose" id="compose" autocomplete="off">
+      <button type="button" class="side" id="sideBtn" aria-label="Who is this message from">them</button>
+      <textarea id="msgIn" rows="1" placeholder="type a message…" aria-label="Add one message"></textarea>
+      <button class="send" type="submit" aria-label="Add message"><svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+     </form>
+     <div class="ocr hide" id="ocr"><span id="ocrTxt">Reading screenshot…</span><i><b id="ocrBar"></b></i></div>
+     <div class="sheet hide" id="sheet">
+      <h3>Paste the conversation</h3>
+      <p>Put each message on its own line. Start lines with <b>me:</b> and <b>him:</b> (or their name) so I know who said what. Copied WhatsApp chats work too.</p>
+      <textarea id="pasteIn" placeholder="him: wyd&#10;me: just got home, you?&#10;him: nm"></textarea>
+      <div class="row"><button class="btn main" id="pasteOk" type="button">Turn into chat</button><button class="btn" id="pasteCancel" type="button">Cancel</button></div>
+     </div>
+    </div>
+   </div>
+   <button class="btn main analyze" id="goBtn">Read the vibes</button>
+   <input type="file" id="file" accept="image/*" multiple class="hide">
+  </section>
+
+  <section class="panel" id="panel">
+   <div class="card intro">
+    <h2>How it works</h2>
+    <ol>
+     <li><b>Add the conversation.</b> Upload screenshots (iMessage, Instagram, Snapchat, WhatsApp), paste the text, or type messages one by one.</li>
+     <li><b>Check who said what.</b> Their messages sit on the left in grey and yours on the right in pink. Tap a bubble to switch it to the other side or delete it.</li>
+     <li><b>Read the vibes.</b> You get a full breakdown: manipulation tactics, secrecy, signs he's into someone else, control, disrespect, effort, attachment style, and green flags, with the exact messages behind each one.</li>
+    </ol>
+    <div class="chips"><span>Gaslighting</span><span>Guilt-tripping</span><span>Love bombing</span><span>Secrecy</span><span>Another girl</span><span>Jealousy and control</span><span>Breadcrumbing</span><span>Dry texting</span><span>Gottman's four horsemen</span><span>Attachment style</span><span>Green flags</span></div>
+   </div>
+  </section>
+ </div>
+ <footer>red flag radar reads patterns in texts. It can't know what's really going on in someone's life, so trust your gut and the people who know you.</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let msgs=[],sel=-1,composeSide="them";
+
+/* ================= RULES =================
+   who: "them" = only their messages count, "me" = only yours. w = weight. */
+const CATS={
+ cheat:{name:"Secrecy and cheating signs",color:"#d7263d"},
+ other:{name:"Interest in someone else",color:"#e0567a"},
+ manip:{name:"Manipulation",color:"#a63a8c"},
+ toxic:{name:"Disrespect and toxicity",color:"#b5302f"},
+ control:{name:"Control and jealousy",color:"#c76a2a"},
+ effort:{name:"Low effort and mixed signals",color:"#d0a03a"},
+ green:{name:"Green flags",color:"#5c9e6e"}};
+const R=(cat,name,w,re,why,extra={})=>({cat,name,w,re,why,who:"them",...extra});
+const RULES=[
+ // ---- secrecy / cheating
+ R("cheat","Asking for things to be deleted",3,/\b(delete|unsend|clear)\b.{0,20}\b(this|that|it|chat|messages?|texts?|pics?|photos?|convo|conversation|thread)\b/,
+  "Wanting a conversation or photo gone is a classic way of covering tracks. On its own it can be innocent (an embarrassing pic), but paired with other secrecy it's a pattern worth noticing."),
+ R("cheat","Keeping things secret",3,/\b(don'?t|do not|dont|never) (tell|mention|say anything|let (anyone|her|them) know)\b|\bbetween (us|you and me)\b|\bkeep (it|this|us) (a secret|on the low|lowkey|quiet|private)\b|\bour (little )?secret\b|\bon the low\b|\bno one (has to|needs to) know\b/,
+  "Secrecy creates a hidden world only the two people in it know about. Healthy relationships don't usually need to be hidden from friends."),
+ R("cheat","Getting defensive about their phone",3,/\b(why (are|r) (you|u) (going|looking|snooping|digging) (through|in|at) my phone|(going|looking|snooping|digging) (through|in|at) my (stories|story|page|insta|instagram|followers|following|likes|snap|dms)|stop (going through|checking|looking (at|through)) my (phone|stuff|messages|stories|page|likes)|stay out of my (phone|business)|my phone is (my|private)|why do (you|u) (need|want) my (password|passcode|phone)|changed? my (password|passcode))\b/,
+  "Strong defensiveness about the phone, especially when nobody asked, often comes from something to protect. Privacy is normal; panic about it is the signal."),
+ R("cheat","\"It's not what it looks like\"",4,/\b(it'?s not what (it looks like|you think)|i can explain|she (means|meant) nothing|it meant nothing|it was (just|only) (a|one) (kiss|time|mistake|night)|we (just|only) (talked|kissed|hung out))\b/,
+  "These lines show up after being caught. They shrink what happened instead of owning it."),
+ R("cheat","Vague about where they are or who with",2,/\b(just out|out with (the boys|people|some people)|why does it matter (where|who)|why do (you|u) (need|have|want) to know|you don'?t need to know|none of (your|ur) business|don'?t worry about (it|where|who)|no(body| one) you know|somewhere|nowhere)\b/,
+  "Dodging simple questions about plans keeps you in the dark. Once is nothing; a habit of vagueness makes it hard to trust."),
+ R("cheat","Convenient excuses for going missing",1,/\b(my phone (died|was dead|was on (silent|dnd|do not disturb))|i fell asleep|didn'?t see (your|ur) (texts?|messages?|calls?)|had no (service|signal)|bad (service|signal)|was busy all day|working late|forgot (my phone|to (text|reply|call)))\b/,
+  "Everyone's phone dies sometimes. It only matters if it keeps happening at the same times (nights, weekends) and the stories don't add up."),
+ // ---- someone else
+ R("other","Mentions his ex",3,/\bmy ex\b|\bex[- ]?(girlfriend|gf)\b|\b(my|his) old (girl|fling|situationship)\b/,
+  "Bringing up an ex isn't automatically bad, but frequent mentions, or still being in touch, can mean feelings or a door left open."),
+ R("other","\"She's just a friend\"",3,/\b(she'?s|she is|she was) (just|only) (a|my) (friend|homegirl|bestie|coworker)\b|\bjust (a|my) (friend|homegirl|bestie)\b|\bmy (girl ?best ?friend|female friend|homegirl|bestie)\b|\bshe'?s like (a|my) sister\b|\bdon'?t (be|get) (jealous|insecure|weird) (of|about) (her|she)\b|\bnothing to worry about with her\b|\bwhy are you (jealous|insecure) of her\b/,
+  "This phrase comes up when someone senses a problem with another girl. Sometimes she really is just a friend; it's worth noticing how often she comes up and whether he's open about it."),
+ R("other","Complimenting another girl",4,/\b(she'?s|she is|she looks?|she looked|her (body|face|outfit|pics?)( is| was)?) ([a-z]+ ){0,2}(hot|cute|pretty|beautiful|gorgeous|fine|sexy|bad|a baddie|attractive|thick|stunning|bad af)\b/,
+  "Telling you another girl is hot can be a way to make you feel insecure and compete for attention (that's called triangulation). At best it's careless; at worst it's on purpose."),
+ R("other","Comparing you to someone else",4,/\b(why can'?t (you|u) be (more )?like|at least (she|my ex)|(she|my ex) (would never|never did|always|used to|didn'?t (complain|nag|act like this))|other girls (don'?t|wouldn'?t|would))\b/,
+  "Comparing you to other girls is a control tactic: it moves the goalposts so you work harder for approval."),
+ R("other","Spending time with another girl",3,/\b(with|hanging (out )?with|hung out with|seeing|saw|meeting|link(ing|ed)? (up )?with|chill(ing|in|ed)? with|going out with|at) (her|this girl|a girl|my ex|some girl|the girls|her place|her house)\b/,
+  "Time with friends of any gender is normal. What matters is whether he's open about it or only mentions it after you find out."),
+ R("other","Keeping his options open",3,/\b(not (ready|looking) (for|to) (commit|a relationship|anything serious|labels?|be exclusive)|let'?s (just )?see where (it|this) goes|we'?re not (official|exclusive|together|dating)|we never said we were|i don'?t do labels|why (do|does) (we|it|this) need a label|keep (it|things) casual|i'?m not (your|ur) (boyfriend|bf))\b/,
+  "Avoiding labels while getting relationship benefits is a common way to keep options open. If you want something serious and he keeps dodging, he's telling you where he stands."),
+ R("other","Talks about \"she\" or \"her\" a lot",0.6,/\b(she|her|hers|herself)\b/,
+  "A third person who keeps coming up in your chats is worth paying attention to, especially if you don't know who she is.",{count:true}),
+ // ---- manipulation
+ R("manip","Gaslighting",4,/\b(you'?re (over ?reacting|being (dramatic|crazy|insane|paranoid|sensitive|delusional|irrational|psycho|ridiculous))|you'?re (crazy|insane|delusional|paranoid|psycho|too sensitive|so sensitive|imagining (it|things))|that never happened|i never said that|you'?re making (this|that|it|things|stuff) up|you (always )?twist(ed)? (my words|everything)|you remember (it|that) wrong|it'?s (all )?in your head|you'?re (just )?(being )?insecure|you need (help|therapy)|nobody (else )?thinks that)\b/,
+  "Gaslighting makes you doubt your own memory and feelings so you stop trusting yourself and start trusting their version. Over time it's one of the most damaging patterns."),
+ R("manip","Guilt-tripping",4,/\b(after (everything|all) i'?(ve)? (done|did) for (you|u)|i guess i'?m (just )?(the bad guy|a terrible|not good enough|the worst)|look what you made me|you made me (do|say|act|like|feel)|if you (really|actually) (loved|cared( about)?|liked) me|if you loved me you'?d|you don'?t (even )?care about me|i do everything for you|nobody (else )?would put up with you|you never appreciate)\b/,
+  "Guilt-tripping uses your empathy against you: you end up apologizing for things that aren't your fault."),
+ R("manip","Blame-shifting (DARVO)",3,/\b(it'?s (your|ur) fault|this is (all )?on you|you started (it|this)|you'?re the (one|problem|reason)|because of you|why do you always (start|ruin|have to|make)|you always (ruin|overthink|start|make (everything|it|things))|you'?re (always )?(attacking|accusing) me|stop (attacking|accusing) me|i'?m the victim|you'?re (so |the one being )?(toxic|controlling|crazy|jealous))\b/,
+  "DARVO means Deny, Attack, Reverse Victim and Offender. You bring up a problem and somehow end up being the one in trouble."),
+ R("manip","Minimizing your feelings",2,/\b(it'?s not (that|a) (big )?deal|it'?s not that deep|not that serious|calm down|get over it|stop (being|acting) (dramatic|so emotional|crazy|extra)|you'?re making (a big deal|a scene|it a thing)|why are you (so |always )(mad|upset|emotional|extra|pressed)|it was (just )?a joke|can'?t (you|u) take a joke|lighten up|you'?re being extra|you'?re doing too much)\b/,
+  "Minimizing tells you your feelings are the problem, not what caused them. Healthy partners get curious about why you're upset."),
+ R("manip","Love bombing",2,/\b(soul ?mate|never felt this way|meant to be|i'?ve never loved anyone (like|this)|you'?re (my|the) (everything|only one|whole world|forever)|i'?ll never (leave|hurt) (you|u)|marry (you|u|me)|our (future )?kids|i can'?t live without (you|u)|love you so much (already|it scares))\b/,
+  "Big intense declarations very early can be love bombing: flooding you with affection so you get attached fast. It only counts as a flag if it's early on or follows bad behavior."),
+ R("manip","Promises to change",2,/\b(i promise (i'?ll|ill|i will|this time|it won'?t)|this time (will be|it'?s) different|i'?ll change|i'?m (gonna|going to) change|i swear (i'?ll|it won'?t|on)|i'?ll never do it again|last time i promise)\b/,
+  "Promises matter only if behavior actually changes. A cycle of hurt → apology → promise → repeat is called the cycle of abuse."),
+ R("manip","Non-apology",3,/\b(i'?m sorry (you feel|if you|that you|you'?re)|sorry (that )?you'?re (upset|mad|hurt|like this)|sorry but\b|i said sorry,? what (else|more)|i already (said|apologized)|ok sorry geez|sorry for existing)\b/,
+  "\"I'm sorry you feel that way\" apologizes for your feelings, not their actions. It skips accountability."),
+ R("manip","Threats to leave or replace you",5,/\b(i'?ll (just )?(leave|dump you|break up with you|find someone else|find another girl)|if you leave (me )?i'?ll|you'?ll regret (it|this)|i can (easily )?(find|get) (someone|another girl|better)|plenty of girls (want|would)|other girls would kill|you'?re lucky i'?m with you|nobody else will want you)\b/,
+  "Threatening to leave or reminding you you're replaceable keeps you anxious and obedient. It's emotional leverage, not honesty."),
+ R("manip","Threats about hurting himself",6,/\b(i'?ll (kill|hurt) myself|i don'?t want to live|i'?ll end it|if you leave i'?ll die)\b/,
+  "If he threatens self-harm when you set a boundary, take it seriously: encourage him to get help (crisis line or 911), but his safety is not your job to manage alone, and it shouldn't decide whether you stay.",{safety:true}),
+ // ---- toxicity
+ R("toxic","Insults and name-calling",4,/\b(stupid|dumb(ass)?|idiot|retard(ed)?|bitch|slut|whore|hoe|thot|loser|pathetic|worthless|useless|ugly|fat ass|shut up|stfu|shut the fuck|fuck (you|off)|f off|piss off|go to hell|kys|i hate you|psycho|weirdo|clown)\b/,
+  "Name-calling is contempt, and research by Dr. John Gottman found contempt is the single biggest predictor of a relationship falling apart. You don't deserve to be insulted, even in a fight."),
+ R("toxic","Mocking or contempt",3,/\b(you'?re (so )?(embarrassing|a joke|annoying|clingy|needy|too much|exhausting|a lot|so dramatic|cringe)|nobody (cares|asked)|who asked|cry about it|stay mad|get a life|you'?re (lucky|blessed) (i|to have)|lol ok|ok and\??$|be fr|you wish)\b/,
+  "Eye-roll energy in text form. Mocking your feelings makes you feel small for having needs."),
+ R("toxic","Threats or intimidation",6,/\b(you'?ll (see|regret|pay)|watch (what happens|yourself|your back)|i'?ll (show|expose|leak|post|send) (your|ur|everyone|everything|those)|i'?ll ruin|or else|don'?t make me|i swear to god if|i'?m (gonna|going to) (hurt|hit|beat|kill)|i know where you)\b/,
+  "Threats, especially to share private photos or to hurt you, are abuse. Screenshot them and talk to someone you trust or a helpline.",{safety:true}),
+ R("toxic","Pressuring you sexually",4,/\b(send (me )?(nudes|pics|a pic|something (cute|spicy|sexy))|if you (loved|liked) me you'?d (send|do|sleep)|prove (it|you love me)|stop being (a prude|frigid|boring)|you owe me|everyone else does it)\b/,
+  "Pressure after you've said no isn't flirting. Respect means accepting no the first time."),
+ // ---- control
+ R("control","Checking where you are",1.5,/\b(where (are|r) (you|u)( at)?\??|who (are|r) (you|u) with|who('?s| is) (that|he|him)|who (were|was) (you|u) (talking|texting) to|why were you (online|active)|i saw you were (online|active)|why didn'?t (you|u) (answer|pick up|reply|respond|text back)|answer (your|ur|the|my) (phone|call)|send (me )?(your|ur|a) (location|pic of where)|turn on (your|ur) location)\b/,
+  "Asking where you are is normal. Asking constantly, needing proof, or getting upset about an unanswered text is monitoring."),
+ R("control","Telling you what you can do",4,/\b(you'?re not (going|allowed)|i don'?t want you (going|hanging|talking|wearing|to go|to wear|to talk)|you can'?t (go|wear|talk to|hang out|see)|(change|take off) (that|your) (outfit|dress|top|shirt|fit)|you'?re not wearing that|your friends (are|r) (a bad influence|fake|toxic|hoes|annoying)|stop (hanging|talking) (out )?with|cut (them|her|him|her off|them off)|it'?s (me|him) or (them|me|your friends)|you don'?t need (them|anyone else|friends))\b/,
+  "Rules about your clothes, friends, or plans are control. Cutting you off from friends (isolation) is one of the strongest warning signs of an abusive relationship."),
+ R("control","Jealous accusations",3,/\b(who'?s (he|that guy|this guy|him)|why (is|was|did) he (text|message|like|comment|dm|follow)|why did you like his|unfollow (him|them)|block (him|them)|delete his number|you were flirting|i saw how you (looked|talked)|you'?re (probably )?(cheating|talking to (other )?(guys|someone|another guy))|are you cheating)\b/,
+  "Constant suspicion can be insecurity, and sometimes it's projection: people who are hiding something often accuse their partner of it."),
+ R("control","Demanding your phone or passwords",4,/\b(give me your (password|passcode|phone)|let me see your phone|show me your (phone|messages|texts|dms|chats)|send (me )?(screenshots|proof)|unlock your phone|what'?s your (password|passcode))\b/,
+  "Demanding access to your phone is surveillance. Trust can't be built by checking."),
+ // ---- effort / mixed signals
+ R("effort","Late-night \"wyd\" energy",1,/\b(wyd|u up|you up|come (over|thru|through)|pull up|slide (thru|over)|what are you doing (tonight|rn|right now)|hmu)\b/,
+  "\"wyd\" at night with little else during the day is classic booty-call or bored-texting energy. One text means nothing; the pattern does."),
+ R("effort","Flaky or cancelling plans",2,/\b(something came up|rain ?check|can'?t make it|maybe (another|next) time|i'?ll (let you know|see)|we'?ll see|another time|sorry i forgot|i forgot|not tonight)\b/,
+  "People make time for what matters to them. Constant cancelling or never locking in plans is low priority, not just a busy schedule."),
+ R("effort","Non-committal answers",1,/\b(idk|i don'?t know (what|where) (we are|this is)|maybe|depends|if i'?m free|not sure|we'?ll see|possibly)\b/,
+  "Vague answers keep you guessing. Clarity is a form of respect."),
+ // ---- green flags
+ R("green","Takes accountability",3,/\b(i was wrong|my (bad|fault)|that'?s on me|i'?m sorry (i|for|that i)|i apologi[sz]e|you'?re right|i hear you|i understand (why|how)|that'?s fair|i should(n'?t)? have|i'?ll do better|how can i (make it up|fix|help))\b/,
+  "Owning mistakes without excuses is one of the strongest green flags there is."),
+ R("green","Checks in on you",2,/\b(how (was|is) (your|ur) (day|exam|shift|class|night|work|test|interview)|did you (eat|get home|make it home)|text me when you get home|get home safe|how are you feeling|are you (ok|okay|alright)\??|i'?m (so )?proud of you|good luck|thinking (of|about) you|miss(ed)? you|i love you|love you|ily)\b/,
+  "Caring about your day and your safety shows real interest in you as a person."),
+ R("green","Makes real plans",2,/\b(let'?s (go|get|do|grab|see|try|plan|watch)|wanna (go|get|grab|see|come)|are you free|i'?ll pick you up|date night|book(ed)? (a|the) (table|reservation|tickets?)|this (weekend|friday|saturday|sunday)|tomorrow at|see you (tomorrow|tonight|at))\b/,
+  "Making specific plans, with a day, a place and a time, is what interest looks like."),
+ R("green","Respects your space",2,/\b(take (your|all the) time|no pressure|whenever you'?re ready|i respect that|that'?s (okay|ok|fine) with me|totally (fine|okay|ok)|have fun|enjoy (your|ur)|say hi to)\b/,
+  "Being happy for you to have your own life and friends is a sign of security."),
+ R("green","Compliments you",1,/\b(you'?re (so )?(beautiful|gorgeous|amazing|smart|talented|funny|cute|pretty|stunning)|you look (amazing|beautiful|good|cute|pretty|stunning|gorgeous))\b/,
+  "Sweet words are nice. They count most when the actions match.")
+];
+// your side (gentle self-reflection)
+const MINE=[
+ {name:"Asking for reassurance",re:/\b(are you mad( at me)?|did i do something|are we (ok|good|okay)|do you (still )?(like|love) me|what did i do|are you (bored|tired) of me|be honest)\b/,why:"Reassurance-seeking usually means you're feeling unsure in the relationship. That feeling is information, not a flaw."},
+ {name:"Over-apologizing",re:/\b(sorry (for|if) (texting|bothering|being|asking|the spam|double texting)|sorry if i (was|am|'m) (being )?(annoying|too much|clingy|a lot|weird|dramatic)|sorry sorry|i'?m sorry i'?m (so )?(annoying|clingy|a lot)|ignore me)\b/,why:"Apologizing for having normal needs is a sign you might be shrinking yourself to keep the peace."},
+ {name:"Chasing a reply",re:/\b(hello\?+|helloo+|\?\?+|please (answer|reply|respond|talk to me)|why aren'?t you (answering|replying|texting)|you left me on (read|delivered))\b|^\?+$/,why:"Having to chase someone for a response is draining. Notice whether you're putting in more effort than you get back."}
+];
+const DRY=new Set(["k","kk","ok","okay","ok.","lol","lmao","ya","ye","yea","yeah","yh","ight","aight","cool","nice","bet","sure","idk","mhm","hm","hmm","wbu","hbu","wyd","nm","nun","true","fr","same","oh","ohh","word","alr","alright","yup","yep","np","ok lol","lol ok","haha","ha","k.","nothing","nm u","n u","good","fine","nothing much","chillin","chilling","ok cool","lol ok","kk","ight bet"]);
+
+/* ================= PARSING ================= */
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g," ").trim();
+const ME=new Set(["me","i","you","myself","mine","my","self","you (me)","sent"]);
+function parsePaste(text){
+ const out=[];const labels=[];const nameL=norm($("name").value);
+ for(let raw of text.split(/\r?\n/)){
+  let line=raw.replace(/^‎/,"").trim();if(!line)continue;
+  line=line.replace(/^\[?\d{1,4}[\/.\-]\d{1,2}[\/.\-]\d{2,4},?\s+\d{1,2}:\d{2}(:\d{2})?\s*([ap]\.?m\.?)?\]?\s*(-\s*)?/i,"")
+   .replace(/^\[?\d{1,2}:\d{2}\s*([ap]m)?\]?\s*(-\s*)?/i,"");
+  const m=line.match(/^([^:]{1,24}):\s*(.*)$/);
+  if(m&&!/^https?$/i.test(m[1])&&m[2]){const lab=norm(m[1]);if(!labels.includes(lab))labels.push(lab);out.push({lab,text:m[2].trim()})}
+  else if(out.length)out.push({lab:out[out.length-1].lab,text:line});
+  else out.push({lab:null,text:line})}
+ // decide which label is "me"
+ let meLab=labels.find(l=>ME.has(l));
+ if(!meLab&&labels.length>=2){meLab=labels.find(l=>l!==nameL&&!["him","her","them","he","she","bf","boyfriend","gf"].includes(l))||labels[1]}
+ if(!labels.length&&out.length){return out.map((o,i)=>({who:i%2?"me":"them",text:o.text}))}
+ return out.map(o=>({who:o.lab&&o.lab===meLab?"me":"them",text:o.text}))}
+
+/* ================= OCR ================= */
+const JUNK=/^(delivered|read|seen|sent|today|yesterday|imessage|text message|edited|typing\.*|reply|replied to you|you replied|active now|active \d+\w* ago|seen by .*|liked a message|reacted .*|loved ".*"|liked ".*"|emphasized ".*"|laughed at ".*"|\d{1,2}:\d{2}\s*([ap]m)?|(mon|tue|wed|thu|fri|sat|sun)\w*,?.*\d{1,2}:\d{2}.*|.*\d{1,2}:\d{2}\s*[ap]m.*)$/i;
+async function readShot(file,i,n){
+ const box=$("ocr");box.classList.remove("hide");$("ocrTxt").textContent=`Reading screenshot ${i+1} of ${n}…`;$("ocrBar").style.width="0";
+ if(!window.Tesseract){box.classList.add("hide");throw new Error("Screenshot reading needs an internet connection the first time it loads. Try again online, or paste the text instead.")}
+ const bmp=await createImageBitmap(file);const W=bmp.width,H=bmp.height;
+ const {data}=await Tesseract.recognize(file,"eng",{logger:m=>{if(m.status==="recognizing text")$("ocrBar").style.width=Math.round(m.progress*100)+"%"}});
+ const lines=(data.lines||[]).map(l=>({t:l.text.replace(/\s+/g," ").trim(),c:l.confidence,x0:l.bbox.x0/W,x1:l.bbox.x1/W,y0:l.bbox.y0/H,y1:l.bbox.y1/H}))
+  .filter(l=>l.t.length>1&&l.c>35&&l.y0>0.1&&l.y1<0.93&&!JUNK.test(l.t)&&/[a-z]/i.test(l.t));
+ const res=[];let prev=null;
+ for(const l of lines){
+  const mid=(l.x0+l.x1)/2;
+  if(l.x0>0.22&&l.x1<0.78&&l.t.length<26&&Math.abs(mid-0.5)<0.08)continue; // centred labels like dates
+  const who=l.x0>0.3||(mid>0.55&&l.x0>0.18)?"me":"them";
+  const lh=l.y1-l.y0;
+  if(prev&&prev.who===who&&l.y0-prev.y1<lh*0.9){prev.text+=" "+l.t;prev.y1=l.y1}
+  else{prev={who,text:l.t,y1:l.y1};res.push(prev)}}
+ box.classList.add("hide");return res.map(({who,text})=>({who,text}))}
+
+/* ================= CHAT UI ================= */
+function renderChat(){
+ const c=$("chat");$("av").textContent=($("name").value.trim()[0]||"H").toUpperCase();
+ if(!msgs.length){c.innerHTML=`<div class="empty"><h3>Who's texting you?</h3><div>Add the conversation and I'll tell you what I see.</div>
+  <div class="opts">
+   <button class="opt" data-a="shot"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="15" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12.5" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M8 5l1.5-2h5L16 5" stroke="currentColor" stroke-width="2"/></svg><span>Upload screenshots<small>iMessage, IG, Snap, WhatsApp</small></span></button>
+   <button class="opt" data-a="paste"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="4" width="12" height="17" rx="2" stroke="currentColor" stroke-width="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Paste the text<small>me: / him: on each line</small></span></button>
+   <button class="opt" data-a="sample"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Try a sample chat<small>See how the read works</small></span></button>
+  </div></div>`;return}
+ let h="";msgs.forEach((m,i)=>{
+  if(i===0||msgs[i-1].who!==m.who&&i%12===0)h+="";
+  h+=`<button class="b ${m.who}${i===sel?" sel":""}${m.hit?" hit":""}" data-i="${i}">${esc(m.text)}</button>`;
+  if(i===sel)h+=`<div class="tools" style="align-self:${m.who==="me"?"flex-end":"flex-start"}"><button data-t="flip" data-i="${i}">Move to ${m.who==="me"?"their":"my"} side</button><button data-t="del" data-i="${i}">Delete</button></div>`});
+ c.innerHTML=h;}
+function scrollEnd(){const c=$("chat");c.scrollTop=c.scrollHeight}
+$("chat").addEventListener("click",e=>{
+ const o=e.target.closest(".opt");if(o){const a=o.dataset.a;if(a==="shot")$("file").click();if(a==="paste")openSheet();if(a==="sample")loadSample();return}
+ const t=e.target.closest("[data-t]");if(t){const i=+t.dataset.i;if(t.dataset.t==="flip")msgs[i].who=msgs[i].who==="me"?"them":"me";else msgs.splice(i,1);sel=-1;renderChat();return}
+ const b=e.target.closest(".b");if(b){const i=+b.dataset.i;sel=sel===i?-1:i;renderChat()}});
+function openSheet(){$("sheet").classList.remove("hide");$("pasteIn").focus()}
+$("pasteCancel").onclick=()=>$("sheet").classList.add("hide");
+$("pasteOk").onclick=()=>{const v=$("pasteIn").value.trim();if(!v)return;msgs=msgs.concat(parsePaste(v));$("pasteIn").value="";$("sheet").classList.add("hide");sel=-1;renderChat();scrollEnd()};
+$("addBtn").onclick=()=>{if(!msgs.length)return openSheet();
+ const c=$("chat");const d=document.createElement("div");d.className="tools";d.style.alignSelf="center";
+ d.innerHTML=`<button id="moreShot">Add screenshots</button><button id="morePaste">Paste more text</button>`;c.appendChild(d);scrollEnd();
+ $("moreShot").onclick=()=>$("file").click();$("morePaste").onclick=openSheet};
+$("swapBtn").onclick=()=>{msgs.forEach(m=>m.who=m.who==="me"?"them":"me");renderChat()};
+$("clearBtn").onclick=()=>{if(!msgs.length)return;msgs=[];sel=-1;renderChat();showIntro()};
+$("name").addEventListener("input",()=>$("av").textContent=($("name").value.trim()[0]||"H").toUpperCase());
+$("sideBtn").onclick=()=>{composeSide=composeSide==="them"?"me":"them";$("sideBtn").textContent=composeSide};
+$("compose").addEventListener("submit",e=>{e.preventDefault();const v=$("msgIn").value.trim();if(!v)return;msgs.push({who:composeSide,text:v});$("msgIn").value="";renderChat();scrollEnd()});
+$("msgIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("compose").requestSubmit()}});
+$("file").addEventListener("change",async e=>{
+ const files=[...e.target.files];e.target.value="";
+ for(let i=0;i<files.length;i++){try{const got=await readShot(files[i],i,files.length);msgs=msgs.concat(got);renderChat();scrollEnd()}
+  catch(err){$("ocr").classList.add("hide");showError(err.message||"Couldn't read that screenshot. Try a clearer one, or paste the text.")}}
+ if(msgs.length)showTip("Check the bubbles: his should be grey on the left and yours pink on the right. Tap any bubble to fix it.")});
+function showTip(t){const c=$("chat");const d=document.createElement("div");d.className="who";d.textContent=t;c.prepend(d)}
+function showError(t){$("panel").innerHTML=`<div class="card"><h2>Hmm, that didn't work</h2><p class="sub" style="margin:0">${esc(t)}</p></div>`}
+setInterval(()=>{const d=new Date();$("clock").textContent=d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}).replace(/\s?[AP]M/i,"")},10000);
+
+/* ================= ANALYSIS ================= */
+const sat=(x,k=6)=>Math.round(100*(1-Math.exp(-x/k)));
+function analyze(){
+ const them=msgs.map((m,i)=>({...m,i,n:norm(m.text)})).filter(m=>m.who==="them");
+ const mine=msgs.map((m,i)=>({...m,i,n:norm(m.text)})).filter(m=>m.who==="me");
+ msgs.forEach(m=>m.hit=false);
+ const found=[];const sums={};Object.keys(CATS).forEach(k=>sums[k]=0);let safety=false;
+ for(const r of RULES){const hits=[];let cnt=0;
+  for(const m of them){const g=new RegExp(r.re.source,"g");const all=m.n.match(g);if(all){cnt+=r.count?all.length:1;hits.push(m)}}
+  if(!hits.length)continue;
+  if(r.count&&cnt<3)continue; // "she/her" only matters when it keeps coming up
+  const score=r.w*(1+0.5*Math.min(cnt-1,4));sums[r.cat]+=score;if(r.safety)safety=true;
+  if(r.cat!=="green")hits.forEach(m=>msgs[m.i].hit=true);
+  found.push({...r,cnt,quotes:hits.slice(0,3).map(m=>m.text),score})}
+ // stats
+ const words=a=>a.reduce((s,m)=>s+m.n.split(" ").filter(Boolean).length,0);
+ const st={tN:them.length,mN:mine.length,tW:words(them),mW:words(mine),
+  tQ:them.filter(m=>m.n.includes("?")).length,mQ:mine.filter(m=>m.n.includes("?")).length,
+  tDry:them.filter(m=>DRY.has(m.n.replace(/[.!]+$/,""))).length,
+  tLove:them.filter(m=>/\b(love you|ily|miss you|miss u|love u|<3|❤|🥰|😘|😍)\b|❤|🥰|😘|😍|💕/.test(m.n)).length,
+  mLove:mine.filter(m=>/\b(love you|ily|miss you|miss u|love u|<3)\b|❤|🥰|😘|😍|💕/.test(m.n)).length,
+  caps:them.filter(m=>m.text.replace(/[^A-Za-z]/g,"").length>=8&&m.text===m.text.toUpperCase()).length,
+  youAlways:them.filter(m=>/\byou (always|never)\b/.test(m.n)).length};
+ let run=0,maxRun=0,doubles=0;msgs.forEach((m,i)=>{if(m.who==="me"){run++;if(run===3)doubles++;maxRun=Math.max(maxRun,run)}else run=0});
+ st.mChase=doubles;
+ // effort extras from stats
+ const dryRate=st.tN?st.tDry/st.tN:0;
+ if(st.tN>=4&&dryRate>=0.3){const sc=4*dryRate*2;sums.effort+=sc;found.push({cat:"effort",name:"Dry texting",cnt:st.tDry,score:sc,quotes:them.filter(m=>DRY.has(m.n.replace(/[.!]+$/,""))).slice(0,3).map(m=>m.text),why:`${Math.round(dryRate*100)}% of his replies are one-worders like "k", "lol" or "wyd". Dry texting often means low interest, low effort, or keeping you at arm's length (or he's just bad at texting, so compare with how he is in person).`})}
+ const avgT=st.tN?st.tW/st.tN:0,avgM=st.mN?st.mW/st.mN:0;
+ if(st.tN>=4&&avgM>0&&avgT<avgM*0.45){const sc=3;sums.effort+=sc;found.push({cat:"effort",name:"You're putting in way more effort",cnt:1,score:sc,quotes:[],why:`Your messages average ${avgM.toFixed(0)} words and his average ${avgT.toFixed(0)}. When one person carries the conversation, it can feel like you're always chasing.`})}
+ if(st.caps>=1){const sc=2*st.caps;sums.toxic+=sc;found.push({cat:"toxic",name:"Yelling in caps",cnt:st.caps,score:sc,quotes:them.filter(m=>m.text.replace(/[^A-Za-z]/g,"").length>=8&&m.text===m.text.toUpperCase()).slice(0,2).map(m=>m.text),why:"ALL CAPS reads as yelling. In a disagreement it raises the temperature instead of solving anything."})}
+ if(st.youAlways>=1){const sc=1.5*st.youAlways;sums.manip+=sc;found.push({cat:"manip",name:"\"You always\" / \"you never\"",cnt:st.youAlways,score:sc,quotes:them.filter(m=>/\byou (always|never)\b/.test(m.n)).slice(0,2).map(m=>m.text),why:"Gottman calls this criticism: attacking who you are instead of talking about one specific thing."})}
+ // category scores
+ const cs={};for(const k in CATS)cs[k]=sat(sums[k],k==="green"?7:6);
+ const W={cheat:.22,other:.18,manip:.24,toxic:.22,control:.18,effort:.12};
+ let wsum=0;for(const k in W)wsum+=cs[k]*W[k];
+ const maxBad=Math.max(...Object.keys(W).map(k=>cs[k]));
+ let red=Math.max(wsum*1.15,maxBad*0.85)-cs.green*0.25;if(safety)red=Math.max(red,85);
+ red=Math.round(Math.max(0,Math.min(100,red)));
+ // four horsemen
+ const fh=(names,extra=0)=>sat(found.filter(f=>names.includes(f.name)).reduce((s,f)=>s+f.score,0)+extra,5);
+ const horse={criticism:fh(["\"You always\" / \"you never\"","Comparing you to someone else"]),
+  contempt:fh(["Insults and name-calling","Mocking or contempt"]),
+  defensive:fh(["Blame-shifting (DARVO)","Getting defensive about their phone","Non-apology"]),
+  stonewall:fh(["Dry texting"],(them.filter(m=>/\b(whatever|nvm|never ?mind|forget it|leave me alone|i'?m done|don'?t (text|talk to) me|i need space|do what you want)\b/.test(m.n)).length)*2.5)};
+ // attachment lean (them)
+ const g=n=>found.filter(f=>n.includes(f.name)).reduce((s,f)=>s+f.score,0);
+ const avoid=sat(g(["Dry texting","Non-committal answers","Keeping his options open","Flaky or cancelling plans","You're putting in way more effort"])+horse.stonewall/25,6);
+ const anx=sat(g(["Jealous accusations","Checking where you are","Demanding your phone or passwords","Threats to leave or replace you","Guilt-tripping"]),6);
+ const secure=sat(g(["Takes accountability","Checks in on you","Makes real plans","Respects your space"]),6);
+ // you
+ const yours=[];for(const r of MINE){const h=mine.filter(m=>r.re.test(m.n));if(h.length)yours.push({...r,cnt:h.length,quotes:h.slice(0,2).map(m=>m.text)})}
+ if(st.mChase)yours.push({name:"Triple texting with no reply",cnt:st.mChase,quotes:[],why:`${st.mChase} time${st.mChase>1?"s":""} you sent 3+ messages in a row before he answered. Not wrong at all, but notice if you're always the one reaching.`});
+ const yAnx=sat(yours.reduce((s,y)=>s+y.cnt*2,0),6);
+ return {found,cs,red,safety,st,horse,att:{avoid,anx,secure},yours,yAnx,avgT,avgM,low:st.tN<6||st.tW<40}}
+
+/* ================= RESULTS UI ================= */
+const LEVELS=[[80,"Run, bestie","#d7263d","Multiple serious red flags."],[60,"Red flag","#e0453f","There are real warning signs here."],[40,"Proceed with caution","#e0a83c","Some yellow flags worth watching."],[20,"Beige flag","#c9ad8f","Mostly neutral, with a couple of things to notice."],[0,"Green flag","#5c9e6e","Nothing concerning stands out in these messages."]];
+const flagSVG=c=>`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 21V4" stroke="${c}" stroke-width="2" stroke-linecap="round"/><path d="M6 4h12l-2.5 4.5L18 13H6" fill="${c}"/></svg>`;
+const QS={cheat:["Is he open about his plans and who he's with, or do you only find things out later?","Does his story stay the same when you ask twice?"],
+ other:["Does he talk about her in front of you, or only when you ask?","If the roles were reversed, would he be okay with it?"],
+ manip:["After you bring up a problem, do you usually end up apologizing?","Do you trust your memory less than you used to?"],
+ toxic:["Would you let a friend talk to you like this?","How do you feel in your body after you read his messages?"],
+ control:["Have you stopped seeing anyone or wearing anything because of him?","Do you feel free to say no?"],
+ effort:["Does he make plans, or do you?","Is he more present in person than over text?"]};
+function meter(label,v,color){return`<div class="meter"><span>${label}</span><div class="bar"><b style="width:0;background:${color}" data-w="${v}"></b></div><em>${v}</em></div>`}
+function duo(label,t,m,unit=""){const tot=(t+m)||1;const tp=Math.round(t/tot*100);
+ return`<span>${label}</span><div class="duo"><span class="t" style="width:${Math.max(tp,8)}%">${t}${unit}</span><span class="m" style="width:${Math.max(100-tp,8)}%">${m}${unit}</span></div>`}
+function showIntro(){location.hash="";$("panel").innerHTML=`<div class="card intro"><h2>How it works</h2><p class="sub" style="margin:0">Add a conversation on the phone, then tap <b>Read the vibes</b>.</p></div>`}
+function render(r){
+ const nm=esc($("name").value.trim()||"him");
+ const L=LEVELS.find(l=>r.red>=l[0]);
+ const bad=r.found.filter(f=>f.cat!=="green").sort((a,b)=>b.score-a.score);
+ const good=r.found.filter(f=>f.cat==="green").sort((a,b)=>b.score-a.score);
+ const topCats=Object.keys(CATS).filter(k=>k!=="green"&&r.cs[k]>=25).sort((a,b)=>r.cs[b]-r.cs[a]);
+ let sum=L[3];
+ if(topCats.length)sum+=` The strongest pattern is <b>${CATS[topCats[0]].name.toLowerCase()}</b>${topCats[1]?`, followed by <b>${CATS[topCats[1]].name.toLowerCase()}</b>`:""}.`;
+ if(good.length)sum+=` On the bright side, ${nm} also shows ${good.slice(0,2).map(g=>g.name.toLowerCase()).join(" and ")}.`;
+ if(r.low)sum+=` <i>There isn't much of ${nm}'s side here yet, so treat this as a first impression and add more messages for a sharper read.</i>`;
+ let h=`<div class="card"><div class="verdict"><div class="flag" style="background:${L[2]}22">${flagSVG(L[2])}</div><div><p class="vt" style="color:${L[2]}">${L[1]}</p><div class="vs">Red flag score ${r.red}/100 · based on ${r.st.tN} of ${nm}'s messages</div><p class="vsum">${sum}</p></div></div></div>`;
+ if(r.safety)h+=`<div class="card safe"><h3>Your safety comes first</h3><p class="note" style="margin:0 0 8px">Some messages include threats. That's abuse, not a normal fight. Save the screenshots somewhere safe and talk to someone you trust.</p><ul class="tips"><li><b>Ontario:</b> Assaulted Women's Helpline, 24/7, free and confidential: 1-866-863-0511, or #SAFE (#7233) on Rogers, Bell, Telus and Fido</li><li><b>US:</b> love is respect: text LOVEIS to 22522 or call 1-866-331-9474</li><li>In immediate danger, call 911.</li></ul></div>`;
+ h+=`<div class="card"><h2>The breakdown</h2><p class="sub">How strongly each pattern shows up in ${nm}'s messages (0 = not at all, 100 = constantly).</p>${Object.keys(CATS).map(k=>meter(CATS[k].name,r.cs[k],CATS[k].color)).join("")}</div>`;
+ h+=`<div class="card"><h2>What I noticed</h2><p class="sub">Every flag comes with the exact messages behind it. They're outlined in red in the chat.</p>${bad.length?bad.map(f=>`<div class="ev"><div class="evh"><b>${esc(f.name)}</b><span class="pill" style="background:${CATS[f.cat].color}22;color:${CATS[f.cat].color}">${CATS[f.cat].name}</span>${f.cnt>1?`<span class="note">×${f.cnt}</span>`:""}</div>${f.quotes.map(q=>`<span class="q">${esc(q)}</span>`).join("")}<p class="why">${esc(f.why)}</p></div>`).join(""):`<p class="note" style="margin:0">No red-flag patterns showed up in these messages. That's a good sign, though texts never show the whole picture.</p>`}</div>`;
+ h+=`<div class="two"><div class="card"><h3>Communication style</h3><p class="sub">Dr. John Gottman's "four horsemen": the four habits that predict a relationship falling apart.</p>${meter("Criticism",r.horse.criticism,"#c76a2a")}${meter("Contempt",r.horse.contempt,"#b5302f")}${meter("Defensiveness",r.horse.defensive,"#a63a8c")}${meter("Stonewalling",r.horse.stonewall,"#7a6a8c")}</div>
+  <div class="card"><h3>${nm}'s attachment lean</h3><p class="sub">A rough guess from texting habits only, not a diagnosis.</p>${meter("Secure",r.att.secure,"#5c9e6e")}${meter("Anxious / controlling",r.att.anx,"#e0a83c")}${meter("Avoidant / distant",r.att.avoid,"#7a8ca6")}<p class="note" style="margin:10px 0 0">${r.att.secure>=Math.max(r.att.anx,r.att.avoid)&&r.att.secure>0?"Leans secure: consistent, warm and accountable.":r.att.avoid>r.att.anx?"Leans avoidant: keeps distance, gives little, and pulls back when things get real.":r.att.anx>0?"Leans anxious or controlling: needs reassurance and tries to manage what you do.":"Not enough to tell yet."}</p></div></div>`;
+ h+=`<div class="card"><h3>Effort balance</h3><div class="legend"><span><i style="background:#9d95a3"></i>${nm}</span><span><i style="background:var(--rose)"></i>You</span></div><div class="cmp">${duo("Messages",r.st.tN,r.st.mN)}${duo("Avg. words",Math.round(r.avgT),Math.round(r.avgM))}${duo("Questions asked",r.st.tQ,r.st.mQ)}${duo("Love and affection",r.st.tLove,r.st.mLove)}</div><p class="note" style="margin:12px 0 0">${r.st.mW>r.st.tW*1.8&&r.st.tN>=3?"You're doing most of the talking. Curious people ask questions back.":r.st.tQ>=r.st.mQ&&r.st.tN>=3?"He asks about you as much as you ask about him. That's balanced.":"The effort looks fairly even here."}</p></div>`;
+ if(good.length)h+=`<div class="card"><h2 style="color:#5c9e6e">Green flags</h2>${good.map(f=>`<div class="ev"><div class="evh"><b>${esc(f.name)}</b>${f.cnt>1?`<span class="note">×${f.cnt}</span>`:""}</div>${f.quotes.map(q=>`<span class="q">${esc(q)}</span>`).join("")}<p class="why">${esc(f.why)}</p></div>`).join("")}</div>`;
+ if(r.yours.length)h+=`<div class="card"><h2>Your side, gently</h2><p class="sub">Not to blame you, just to notice how this is making you feel and act.</p>${r.yours.map(y=>`<div class="ev"><div class="evh"><b>${esc(y.name)}</b>${y.cnt>1?`<span class="note">×${y.cnt}</span>`:""}</div>${y.quotes.map(q=>`<span class="q" style="background:var(--rose2)">${esc(q)}</span>`).join("")}<p class="why">${esc(y.why)}</p></div>`).join("")}<p class="note" style="margin:6px 0 0">${r.yAnx>=40?"You seem anxious in this chat. That often happens when someone is inconsistent, and it isn't a flaw in you.":"You seem pretty grounded in this chat."}</p></div>`;
+ const qs=(topCats.length?topCats:["effort"]).slice(0,3).flatMap(k=>QS[k]);
+ h+=`<div class="card"><h3>Questions to ask yourself</h3><ul class="tips">${qs.map(q=>`<li>${q}</li>`).join("")}</ul></div>`;
+ h+=`<div class="card"><h3>Reality check</h3><p class="note" style="margin:0">This reads patterns in words, not minds. Screenshots miss tone, inside jokes and everything that happens offline, so one message is never proof of cheating. Use this as a second opinion next to your gut and your friends. ${r.red>=60&&!r.safety?"If you ever feel unsafe or controlled, the Assaulted Women's Helpline (Ontario, 1-866-863-0511) and love is respect (US, text LOVEIS to 22522) are free and confidential.":""}</p></div>`;
+ $("panel").innerHTML=h;
+ requestAnimationFrame(()=>document.querySelectorAll(".bar b").forEach(b=>b.style.width=b.dataset.w+"%"));
+ if(window.innerWidth<900)$("panel").scrollIntoView({behavior:"smooth"});}
+$("goBtn").onclick=()=>{
+ if(!msgs.length){showError("Add a conversation first: upload screenshots, paste the text, or try the sample.");return}
+ if(!msgs.some(m=>m.who==="them")){showError("All the messages are on your side. Tap his bubbles to move them to the left (grey), or use the swap button at the top.");return}
+ const r=analyze();sel=-1;renderChat();render(r)};
+
+/* ================= SAMPLE ================= */
+function loadSample(){
+ $("name").value="Jayden";
+ msgs=parsePaste(`Jayden: wyd
+me: just got off work! so tired lol how was your day?
+Jayden: good
+me: did you still want to go to that sushi place saturday?
+Jayden: idk we'll see
+me: oh ok
+me: who was that girl on your story last night?
+Jayden: shes just a friend dont be jealous of her
+Jayden: why are you going through my stories anyway
+me: i wasn't going through anything, it was literally the first thing that came up
+Jayden: you're being dramatic
+Jayden: it's not that deep
+me: i just asked a question
+Jayden: lol ok
+me: are you mad at me?
+me: hello??
+me: i'm sorry if i was annoying
+Jayden: my phone died
+Jayden: she's honestly so pretty tho you'd like her
+me: why would you say that
+Jayden: it was a joke calm down
+Jayden: you always make everything a thing
+Jayden: anyway u up later?`);
+ renderChat();scrollEnd()}
+
+renderChat();
+}
+</script>
+</body>
+</html>
