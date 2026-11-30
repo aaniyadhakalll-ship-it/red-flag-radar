@@ -12,7 +12,20 @@ Paste a text conversation or upload screenshots, and get an honest read on the p
 - **Green flags:** accountability, checking in on you, real plans, respecting your space
 - **Psychology:** Gottman's four horsemen, attachment-style lean, effort balance, and a gentle look at your side of the chat
 
-Every flag shows the exact messages behind it.
+Every flag shows the exact messages behind it, how serious it is (low, medium or high), and a confidence level.
+
+## Five possible results
+| Result | Meaning |
+|---|---|
+| Red flag | Concerning or potentially harmful behavior (serious cases show safety resources) |
+| Yellow flag | Something worth paying attention to |
+| Green flag | Healthy communication |
+| Needs context | Not enough information to judge fairly |
+| Mutual issue | Both people are contributing to the problem |
+
+It also runs the same checks on **your** messages, so it doesn't just take your side. If you swap who's "me" and who's "them", the flags move to the other person.
+
+It also covers friendships, family, work, consent, digital privacy, group chats, scams (money requests, verification codes, impersonation) and blackmail. It's tested against 107 sample conversations, including healthy ones that should not be flagged.
 
 ## Private and free
 Everything runs in your browser. Screenshots are read on your own device with [Tesseract.js](https://github.com/naptha/tesseract.js), and nothing is uploaded or saved. There are no API keys and no cost.
