@@ -193,20 +193,20 @@ const CATS={
  control:{name:"Control and jealousy",color:"#c76a2a"},
  effort:{name:"Low effort and mixed signals",color:"#d0a03a"},
  green:{name:"Green flags",color:"#5c9e6e"}};
-const F="(?:(?:honestly|literally|so|really|actually|just|kinda|kind of|lowkey|always|being|such|a|an|fr|genuinely|seriously|ngl|tbh|too|very|super|mad|lowkey|getting|becoming|acting|sometimes|lately|now|still|the most|this|that)\\s+){0,3}";
+const F="(?:(?:honestly|literally|absolutely|totally|completely|truly|legit|deadass|swear|lowkey|highkey|so|really|actually|just|kinda|kind of|lowkey|always|being|such|a|an|fr|genuinely|seriously|ngl|tbh|too|very|super|mad|lowkey|getting|becoming|acting|sometimes|lately|now|still|the most|this|that)\\s+){0,3}";
 const rx=s=>new RegExp(s.replace(/~/g,F));
 const R=(cat,name,w,re,why,extra={})=>({cat,name,w,re,why,who:"them",...extra});
 const RULES=[
  // ---- secrecy / cheating
  R("cheat","Asking for things to be deleted",3,/\b(delete|unsend|clear)\b.{0,20}\b(this|that|it|chat|messages?|texts?|pics?|photos?|convo|conversation|thread)\b/,
   "Wanting a conversation or photo gone is a classic way of covering tracks. On its own it can be innocent (an embarrassing pic), but paired with other secrecy it's a pattern worth noticing."),
- R("cheat","Keeping things secret",3,/\b(don'?t|do not|dont|never) (tell|mention|say anything|let (anyone|her|them) know)\b|\bbetween (us|you and me)\b|\bkeep (it|this|us) (a secret|on the low|lowkey|quiet|private)\b|\bour (little )?secret\b|\bon the low\b|\bno one (has to|needs to) know\b/,
+ R("cheat","Keeping things secret",3,/\b(don'?t|do not|dont|never) (tell|mention|say anything|bring (it|this|that) up|let (anyone|her|them) know)\b|\bbetween (us|you and me)\b|\bkeep (it|this|us) (a secret|on the low|lowkey|quiet|private)\b|\bour (little )?secret\b|\bon the low\b|\bno one (has to|needs to) know\b/,
   "Secrecy creates a hidden world only the two people in it know about. Healthy relationships don't usually need to be hidden from friends."),
  R("cheat","Getting defensive about their phone",3,/\b(why (are|r) (you|u) (going|looking|snooping|digging) (through|in|at) my phone|(going|looking|snooping|digging) (through|in|at) my (stories|story|page|insta|instagram|followers|following|likes|snap|dms)|stop (going through|checking|looking (at|through)) my (phone|stuff|messages|stories|page|likes)|stay out of my (phone|business)|my phone is (my|private)|why do (you|u) (need|want) my (password|passcode|phone)|changed? my (password|passcode))\b/,
   "Strong defensiveness about the phone, especially when nobody asked, often comes from something to protect. Privacy is normal; panic about it is the signal."),
  R("cheat","\"It's not what it looks like\"",4,/\b(it'?s not what (it looks like|you think)|i can explain|she (means|meant) nothing|it meant nothing|it was (just|only) (a|one) (kiss|time|mistake|night)|we (just|only) (talked|kissed|hung out))\b/,
   "These lines show up after being caught. They shrink what happened instead of owning it."),
- R("cheat","Vague about where they are or who with",2,/\b(just out|out with (the boys|people|some people)|why does it matter (where|who)|why do (you|u) (need|have|want) to know|you don'?t need to know|none of (your|ur) business|don'?t worry about (it|where|who)|no(body| one) you know|somewhere|nowhere)\b/,
+ R("cheat","Vague about where they are or who with",2,/\b(just out|out with (the boys|people|some people)|why does it matter (where|who)|why do (you|u) (need|have|want) to know|you don'?t need to know|none of (your|ur) business|don'?t worry about (where|who)|no(body| one) you know|somewhere|nowhere)\b/,
   "Dodging simple questions about plans keeps you in the dark. Once is nothing; a habit of vagueness makes it hard to trust."),
  R("cheat","Convenient excuses for going missing",1,/\b(my phone (died|was dead|was on (silent|dnd|do not disturb))|i fell asleep|didn'?t see (your|ur) (texts?|messages?|calls?)|had no (service|signal)|bad (service|signal)|was busy all day|working late|forgot (my phone|to (text|reply|call)))\b/,
   "Everyone's phone dies sometimes. It only matters if it keeps happening at the same times (nights, weekends) and the stories don't add up."),
@@ -215,9 +215,11 @@ const RULES=[
   "Bringing up an ex isn't automatically bad, but frequent mentions, or still being in touch, can mean feelings or a door left open."),
  R("other","\"She's just a friend\"",3,/\b(she'?s|she is|she was) (just|only) (a|my) (friend|homegirl|bestie|coworker)\b|\bjust (a|my) (friend|homegirl|bestie)\b|\bmy (girl ?best ?friend|female friend|homegirl|bestie)\b|\bshe'?s like (a|my) sister\b|\bdon'?t (be|get) (jealous|insecure|weird) (of|about) (her|she)\b|\bnothing to worry about with her\b|\bwhy are you (jealous|insecure) of her\b/,
   "This phrase comes up when someone senses a problem with another girl. Sometimes she really is just a friend; it's worth noticing how often she comes up and whether he's open about it."),
- R("other","Complimenting another girl",4,/\b(she'?s|she is|she looks?|she looked|her (body|face|outfit|pics?)( is| was)?) ([a-z]+ ){0,2}(hot|cute|pretty|beautiful|gorgeous|fine|sexy|bad|a baddie|attractive|thick|stunning|bad af)\b/,
+ R("other","Complimenting another girl",4,/\b(she'?s|she is|she looks?|she looked|her (body|face|outfit|pics?)( is| was)?) ([a-z]+ ){0,2}(hot|cute|pretty|beautiful|gorgeous|fine|sexy|bad|a baddie|attractive|thick|stunning|bad af|funny|smart|sweet|cool|chill|fun|amazing|perfect|mature)\b|\b(you'?d|you would) (love|like) her\b/,
   "Telling you another girl is hot can be a way to make you feel insecure and compete for attention (that's called triangulation). At best it's careless; at worst it's on purpose."),
- R("other","Comparing you to someone else",4,/\b(why can'?t (you|u) be (more )?like|at least (she|my ex)|(she|my ex) (would never|never did|always|used to|didn'?t (complain|nag|act like this))|other girls (don'?t|wouldn'?t|would))\b/,
+ R("other","She \"gets him\" in a way you don't",4,rx("\\bshe (just )?(gets|understands|knows) me\\b|\\bnobody (else )?(gets|understands) me like|\\bshe'?s the only one who|\\bi can (talk|tell) her (about )?anything|\\bshe'?s ~(so|really)? ~(easy to talk to|different)|\\bwe have (so much|a lot) in common"),
+  "Feeling emotionally closer to another girl than to you is a classic step toward an emotional affair. It doesn't mean anything physical happened, but the emotional energy is going somewhere else."),
+ R("other","Comparing you to someone else",4,rx("\\bwhy can'?t (you|u) ~be ~(more )?([a-z]+ )?like (her|she|my ex|[a-z]+)|\\bat least (she|my ex)|\\b(she|my ex) ~(would never|never|always|used to|didn'?t) (makes?|does|did|complains?|nags?|gets?|act|acts|care|cares)|\\bother girls (don'?t|wouldn'?t|would)|\\bunlike you"),
   "Comparing you to other girls is a control tactic: it moves the goalposts so you work harder for approval."),
  R("other","Spending time with another girl",3,/\b(with|hanging (out )?with|hung out with|seeing|saw|meeting|link(ing|ed)? (up )?with|chill(ing|in|ed)? with|going out with|at) (her|this girl|a girl|my ex|some girl|the girls|her place|her house)\b/,
   "Time with friends of any gender is normal. What matters is whether he's open about it or only mentions it after you find out."),
@@ -226,16 +228,27 @@ const RULES=[
  R("other","Talks about \"she\" or \"her\" a lot",0.6,/\b(she|her|hers|herself)\b/,
   "A third person who keeps coming up in your chats is worth paying attention to, especially if you don't know who she is.",{count:true}),
  // ---- manipulation
- R("manip","Gaslighting",4,/\b(you'?re (over ?reacting|being (dramatic|crazy|insane|paranoid|sensitive|delusional|irrational|psycho|ridiculous))|you'?re (crazy|insane|delusional|paranoid|psycho|too sensitive|so sensitive|imagining (it|things))|that never happened|i never said that|you'?re making (this|that|it|things|stuff) up|you (always )?twist(ed)? (my words|everything)|you remember (it|that) wrong|it'?s (all )?in your head|you'?re (just )?(being )?insecure|you need (help|therapy)|nobody (else )?thinks that)\b/,
+ R("manip","Gaslighting",4,/\b(you'?re (over ?reacting|being (dramatic|crazy|insane|paranoid|sensitive|delusional|irrational|psycho|ridiculous))|you'?re (?:(?:literally|so|actually|honestly|just|being|acting|lowkey|kinda|fr|such a) )*(crazy|insane|delusional|paranoid|psycho|too sensitive|so sensitive|imagining (it|things))|that never happened|i never said that|you'?re making (this|that|it|things|stuff) up|you (always )?twist(ed)? (my words|everything)|you remember (it|that) wrong|it'?s (all )?in your head|you'?re (just )?(being )?insecure|you need (help|therapy)|nobody (else )?thinks that)\b/,
   "Gaslighting makes you doubt your own memory and feelings so you stop trusting yourself and start trusting their version. Over time it's one of the most damaging patterns."),
  R("manip","Guilt-tripping",4,/\b(after (everything|all) i'?(ve)? (done|did) for (you|u)|i guess i'?m (just )?(the bad guy|a terrible|not good enough|the worst)|look what you made me|you made me (do|say|act|like|feel)|if you (really|actually) (loved|cared( about)?|liked) me|if you loved me you'?d|you don'?t (even )?care about me|i do everything for you|nobody (else )?would put up with you|you never appreciate)\b/,
   "Guilt-tripping uses your empathy against you: you end up apologizing for things that aren't your fault."),
- R("manip","Blame-shifting (DARVO)",3,/\b(it'?s (your|ur) fault|this is (all )?on you|you started (it|this)|you'?re the (one|problem|reason)|because of you|why do you always (start|ruin|have to|make)|you always (ruin|overthink|start|make (everything|it|things))|you'?re (always )?(attacking|accusing) me|stop (attacking|accusing) me|i'?m the victim|you'?re (so |the one being )?(toxic|controlling|crazy|jealous))\b/,
+ R("manip","Blame-shifting (DARVO)",3,/\b(it'?s (your|ur) fault|this is (all )?on you|you started (it|this)|you'?re the (problem|reason)|you'?re the one (who|that) (started|always|made|ruined|caused|is)|because of you|why do you always (start|ruin|have to|make)|you always (ruin|overthink|start|make (everything|it|things))|you'?re (always )?(attacking|accusing) me|stop (attacking|accusing) me|i'?m the victim|you'?re (so |the one being )?(toxic|controlling|crazy|jealous))\b/,
   "DARVO means Deny, Attack, Reverse Victim and Offender. You bring up a problem and somehow end up being the one in trouble."),
  R("manip","Minimizing your feelings",2,/\b(it'?s not (that|a) (big )?deal|it'?s not that deep|not that serious|calm down|get over it|stop (being|acting) (dramatic|so emotional|crazy|extra)|you'?re making (a big deal|a scene|it a thing)|why are you (so |always )(mad|upset|emotional|extra|pressed)|it was (just )?a joke|can'?t (you|u) take a joke|lighten up|you'?re being extra|you'?re doing too much)\b/,
   "Minimizing tells you your feelings are the problem, not what caused them. Healthy partners get curious about why you're upset."),
- R("manip","Love bombing",2,/\b(soul ?mate|never felt this way|meant to be|i'?ve never loved anyone (like|this)|you'?re (my|the) (everything|only one|whole world|forever)|i'?ll never (leave|hurt) (you|u)|marry (you|u|me)|our (future )?kids|i can'?t live without (you|u)|love you so much (already|it scares))\b/,
+ R("manip","Love bombing",3,/\b(never (met|known|felt|had) (anyone|anything|someone) like (you|u|this)|you'?re the one\b|you'?re (perfect|literally perfect|my dream)|you'?re too good to be true|soul ?mate|never felt this way|meant to be|i'?ve never loved anyone (like|this)|you'?re (my|the) (everything|only one|whole world|forever)|i'?ll never (leave|hurt) (you|u)|marry (you|u|me)|our (future )?kids|i can'?t live without (you|u)|love you so much (already|it scares))\b/,
   "Big intense declarations very early can be love bombing: flooding you with affection so you get attached fast. It only counts as a flag if it's early on or follows bad behavior."),
+ R("manip","Moving way too fast",3,rx("\\b(i know )?we (just|only) met|\\b(only|just) (known each other|been talking) (for )?(a|like a|one|two|a few) (week|weeks|days)|\\bi already know (i|we|you|that)|\\b(gonna|going to|wanna|want to) marry (you|u)|\\bi need to see (you|u) every ?day|\\byou'?re all i (think about|need|want)|\\bi can'?t (stop thinking|live|breathe|function) without|\\bi need (you|u) (so bad|more than)"),
+  "Intense commitment talk this early is love bombing. It feels amazing, but it's designed to get you attached before you've seen who he really is, and it's often followed by control."),
+ R("manip","Silent treatment and shutting you out",3,rx("^(whatever|nvm|never ?mind|forget it)\\.?$|\\bleave me alone\\b|\\bi'?m (done|not) (talking|doing this|discussing)|\\bdon'?t (text|talk to|call|message) me\\b|\\bi need space\\b|\\bi don'?t (wanna talk|want to talk)\\b|\\bi'?m blocking (you|u)"),
+  "Shutting down when you try to talk (Gottman calls it stonewalling) leaves you anxious and over-explaining. Taking space to cool off is healthy when it comes with \"let's talk later\"; this doesn't."),
+
+ R("manip","Pressure to commit",4,rx("\\bwhy (are|r) (you|u) ~(scared|afraid|so scared|so afraid) of (something real|commitment|this|us|love|me|being with me)|\\bpromise (me )?(you'?ll|you will|u'?ll) never (leave|go|hurt)|\\bpromise (me )?(you won'?t|u won'?t) leave|\\bdon'?t (ever )?leave me\\b|\\bsay (you love me|it back|yes)|\\bwhy won'?t (you|u) (commit|say it|be my|date me|make it official)|\\bwhat are (you|u) waiting for|\\bif (you|u) felt the same,? (you|u)'?d|\\bjust (say yes|admit it|be with me)|\\bwhy do (we|you) need to (wait|slow down)"),
+  "When you ask to slow down and get pushback (\"why are you scared?\"), your pace is being overridden. Healthy interest can wait; pressure makes you feel like something's wrong with you for wanting time."),
+ R("manip","Unrealistic promises",3,rx("\\bi (would|'?d|will|'?ll) ~do ~(anything|everything) for (you|u)|\\bi'?ll give (you|u) (the world|everything)|\\bi'?ll (always|forever) be (there|yours) no matter what|\\bi'?ll never let (you|u) go|\\bnothing (could|will) ever (change|come between)|\\bi'?d die for (you|u)"),
+  "Huge promises this early aren't really about you, because he barely knows you yet. They create a feeling of debt and intensity that makes it harder to step back later."),
+ R("manip","Passive aggression",3,rx("^(it'?s )?fine\\.?$|^it'?s fine\\b|^(no )?it'?s whatever|\\bi'?m not (upset|mad|angry|bothered)\\b|\\bdo what(ever)? (you|u) want\\b|\\bdon'?t worry about (it|me)\\b|\\bi'?m used to it\\b|\\bmust be nice\\b|\\bglad (you|someone) (had|is having|are having) fun|\\bif (you|u) say so\\b|\\bwow ok(ay)?\\.?$|^(sure|cool|nice|k|ok|okay)\\.$|\\bnothing\\. clearly|\\bno worries i guess|\\bit'?s okay i guess|\\bcarry on\\b"),
+  "Passive aggression says \"I'm fine\" while clearly not being fine. It's indirect communication: you're left guessing what's wrong and working to fix it, while he never has to say what he actually feels."),
  R("manip","Promises to change",2,/\b(i promise (i'?ll|ill|i will|this time|it won'?t)|this time (will be|it'?s) different|i'?ll change|i'?m (gonna|going to) change|i swear (i'?ll|it won'?t|on)|i'?ll never do it again|last time i promise)\b/,
   "Promises matter only if behavior actually changes. A cycle of hurt → apology → promise → repeat is called the cycle of abuse."),
  R("manip","Non-apology",3,/\b(i'?m sorry (you feel|if you|that you|you'?re)|sorry (that )?you'?re (upset|mad|hurt|like this)|sorry but\b|i said sorry,? what (else|more)|i already (said|apologized)|ok sorry geez|sorry for existing)\b/,
@@ -256,8 +269,12 @@ const RULES=[
  // ---- control
  R("control","Checking where you are",1.5,/\b(where (are|r) (you|u)( at)?\??|who (are|r) (you|u) with|who('?s| is) (that|he|him)|who (were|was) (you|u) (talking|texting) to|why were you (online|active)|i saw you were (online|active)|why didn'?t (you|u) (answer|pick up|reply|respond|text back)|answer (your|ur|the|my) (phone|call)|send (me )?(your|ur|a) (location|pic of where)|turn on (your|ur) location)\b/,
   "Asking where you are is normal. Asking constantly, needing proof, or getting upset about an unanswered text is monitoring."),
- R("control","Telling you what you can do",4,/\b(you'?re not (going|allowed)|i don'?t want you (going|hanging|talking|wearing|to go|to wear|to talk)|you can'?t (go|wear|talk to|hang out|see)|(change|take off) (that|your) (outfit|dress|top|shirt|fit)|you'?re not wearing that|your friends (are|r) (a bad influence|fake|toxic|hoes|annoying)|stop (hanging|talking) (out )?with|cut (them|her|him|her off|them off)|it'?s (me|him) or (them|me|your friends)|you don'?t need (them|anyone else|friends))\b/,
-  "Rules about your clothes, friends, or plans are control. Cutting you off from friends (isolation) is one of the strongest warning signs of an abusive relationship."),
+ R("control","Telling you what you can do",4,rx("\\byou'?re not (going|allowed)|\\byou can'?t (go|talk to|hang out|see|leave)|\\bi don'?t want you (going|to go|to leave)|\\byou need to (ask|tell) me (first|before)|\\byou'?re not leaving|\\bstay home"),
+  "Rules about where you can go are control. A partner can share how they feel, but they don't get to give you permission."),
+ R("control","Isolating you from friends",5,rx("\\byour friends (are|r) ~(a bad influence|fake|toxic|hoes|annoying|using you|jealous|bad for you)|\\bstop (hanging|talking|chilling)( out)? with|\\bcut (them|her|him|her off|them off|him off)|\\bit'?s (me|him) or (them|me|your friends)|\\byou don'?t need (them|anyone else|friends|anybody)|\\bi don'?t want you (hanging|talking|chilling|seeing)( out)? with|\\b(cancel|skip|ditch|bail on) (your )?(plans|it|them|your friends|the party)|\\ball to myself|\\bdon'?t you want to (be|spend time) with me|\\bthey'?ll understand|\\byou (always )?(choose|pick) (them|your friends) over me|\\byou'?d rather (be|hang|spend time) with (them|your friends)"),
+  "Isolation is one of the strongest warning signs of an abusive relationship: the fewer people you have around you, the more power he has and the harder it is to see what's happening."),
+ R("control","Controlling what you wear",4,rx("\\bwhy (are|r) (you|u) ~wearing (that|this|those|it)|\\b(it'?s|that'?s|that is|this is|your (outfit|dress|top|skirt|shirt|fit|shorts|pants) (is|are)) ~(inappropriate|revealing|showing too much|too short|too tight|too low|slutty|trashy|desperate|asking for (it|attention)|not okay|not ok|disrespectful)|\\byou'?re showing (too much|everything)|\\bwho are you trying to (impress|show off for)|\\byou look like a (slut|hoe|whore|thot)|\\b(it'?s )?so revealing\\b|\\b(change|take off) ~(that|your) (outfit|dress|top|shirt|fit|skirt)|\\byou'?re ~not wearing (that|this)|\\bwear something (else|less|more)|\\b(too|so) (short|revealing|tight|low cut|slutty)|\\bcover (up|yourself)|\\bwho are you dressing up for"),
+  "Your body and your clothes are yours. Policing your outfits is about control, usually wrapped up as jealousy or \"protecting\" you."),
  R("control","Jealous accusations",3,/\b(who'?s (he|that guy|this guy|him)|why (is|was|did) he (text|message|like|comment|dm|follow)|why did you like his|unfollow (him|them)|block (him|them)|delete his number|you were flirting|i saw how you (looked|talked)|you'?re (probably )?(cheating|talking to (other )?(guys|someone|another guy))|are you cheating)\b/,
   "Constant suspicion can be insecurity, and sometimes it's projection: people who are hiding something often accuse their partner of it."),
  R("control","Demanding your phone or passwords",4,/\b(give me your (password|passcode|phone)|let me see your phone|show me your (phone|messages|texts|dms|chats)|send (me )?(screenshots|proof)|unlock your phone|what'?s your (password|passcode))\b/,
@@ -265,11 +282,23 @@ const RULES=[
  // ---- effort / mixed signals
  R("effort","Late-night \"wyd\" energy",1,/\b(wyd|u up|you up|come (over|thru|through)|pull up|slide (thru|over)|what are you doing (tonight|rn|right now)|hmu)\b/,
   "\"wyd\" at night with little else during the day is classic booty-call or bored-texting energy. One text means nothing; the pattern does."),
- R("effort","Flaky or cancelling plans",2,/\b(something came up|rain ?check|can'?t make it|maybe (another|next) time|i'?ll (let you know|see)|we'?ll see|another time|sorry i forgot|i forgot|not tonight)\b/,
+ R("effort","Flaky or cancelling plans",2,/\b(something came up|rain ?check|can'?t make it|maybe (another|next) time|^i'?ll (let you know|see)\.?$|i'?ll (let you know|see) (later|if|maybe)|we'?ll see|another time|sorry i forgot|i forgot|not tonight)\b/,
   "People make time for what matters to them. Constant cancelling or never locking in plans is low priority, not just a busy schedule."),
  R("effort","Non-committal answers",1,/\b(idk|i don'?t know (what|where) (we are|this is)|maybe|depends|if i'?m free|not sure|we'?ll see|possibly)\b/,
   "Vague answers keep you guessing. Clarity is a form of respect."),
 
+
+ // ---- possessiveness, monitoring, control disguised as care
+ R("control","Interrogating your plans",2,rx("\\bwho('?s| is| are| will be|'?ll be) (going|there|coming|with you)|\\bwho else('?s| is)? (going|there|coming)?|\\bany (guys|boys|men|dudes|other guys)\\b|\\bwill there be (guys|boys|men|dudes)|\\bis he (going|there|coming)|\\bwhat time (will|are) you (be )?(home|back|leaving)|\\bhow long (will|are) you (be|staying)|\\bwhere exactly\\b|\\bwhat are you wearing"),
+  "Wanting to know your plans is normal; needing a guest list, especially \"any guys?\", is screening who you're allowed to be around."),
+ R("control","Possessiveness",4,rx("\\byou'?re ~(going|gonna) (to )?(hang|go|chill|party|be|kick it)( out)? with (other )?(guys|boys|men|dudes|him|them)|\\bother (guys|boys|men|dudes)\\b|\\bi don'?t like (it|that|him|them|this|you (going|hanging|talking|wearing|being))|\\bi'?m not (ok|okay|cool|comfortable) with (it|that|this|you|him|them)|\\bi don'?t trust (him|them|those guys|your friends|guys)|\\byou'?re mine\\b|\\bmy girl (doesn'?t|don'?t|wouldn'?t)|\\byou belong to me|\\bno other guy"),
+  "Possessiveness treats you like something he owns. Getting upset that guys exist in your class or friend group isn't love; it's insecurity he's making your problem."),
+ R("control","Monitoring you",4,rx("\\bsend (me )?(a )?(pic|picture|photo|video|selfie|snap|location|proof|screenshot)|\\bi (want|need) to see (who|where|what)|\\bfacetime me (when|so|right)|\\b(call|text) me (when you get there|every|the second|as soon as you get there)|\\bkeep (your|ur) location on|\\b(share|turn on|send) (your|ur) location|\\bcheck in with me|\\bprove (it|where you are)|\\bshow me who"),
+  "Asking for photos or proof of where you are and who you're with is surveillance. A partner who trusts you doesn't need evidence."),
+ R("control","Disguising control as respect or care",5,rx("\\bif you ~(respected|loved|cared about|valued|trusted|liked) me,? (you|u)|\\b(a )?(good|real|loyal|respectful) (girlfriend|gf|partner|girl) (would(n'?t)?|does(n'?t)?|don'?t)|\\bput (yourself|urself) in (situations|that situation|those situations|positions)|\\bi'?m (just|only) (looking out for|protecting|trying to protect) (you|u)|\\bi'?m only (saying|doing) this because i (love|care)|\\bit'?s for your own good|\\bi just worry about (you|u)|\\bi know (how )?(guys|men) (are|think)|\\bguys only want one thing"),
+  "\"If you respected me, you wouldn't...\" makes his control sound like your moral duty. It's guilt-tripping and control at once: obeying becomes the way to prove you love him."),
+ R("manip","Making you feel guilty",4,rx("\\bif you ~(respected|loved|cared about|valued|trusted) me\\b|\\bafter everything\\b|\\byou don'?t ~(care|love me|respect me|value me|appreciate me)|\\bi guess i don'?t matter|\\bclearly i'?m ~not ~(important|good|enough|a priority)|\\bnot (important|good) enough (for|to) (you|u)|\\bi'?m never (a priority|important)|\\byou never have time for me|\\bi'?m (always )?the (last|only) one who|\\bi'?m (always )?last on your list|\\bwow ok(ay)?\\b|\\bnice to know where i stand"),
+  "Guilt-tripping makes you responsible for his feelings so you change what you do to make the guilt stop."),
  // ---- broader tone rules (allow filler words like "honestly", "so", "always")
  R("manip","Blaming you for the conflict",3,rx("\\byou'?re ~(starting|causing|making|creating|picking|looking for) (problems|drama|issues|fights?|a fight|a scene|things|stuff|it|this)|\\byou ~(always|never) (start|ruin|make|cause|pick|overthink|have to|find)|\\b(over|about) nothing\\b|\\bfor no reason\\b|\\bhere we go again\\b|\\bnot this again\\b|\\byou (love|like) (drama|to argue|arguing|to fight)"),
   "Saying you're \"starting problems over nothing\" turns your concern into the problem. It's a form of blame-shifting: instead of answering what you asked, the conversation becomes about how difficult you are."),
@@ -284,8 +313,12 @@ const RULES=[
  R("toxic","Demanding you apologize",3,rx("\\byou ~(should|better) (be )?(sorry|apologi[sz]e)|\\byou owe me (an )?apology|\\bapologi[sz]e (now|to me|first)|\\bsay (you'?re )?sorry"),
   "You came with a concern and ended up being the one apologizing. When the apology always flows one way, that's a power imbalance, not a disagreement."),
  // ---- green flags
- R("green","Takes accountability",3,/\b(i was wrong|my (bad|fault)|that'?s on me|i'?m sorry (i|for|that i)|i apologi[sz]e|you'?re right|i hear you|i understand (why|how)|that'?s fair|i should(n'?t)? have|i'?ll do better|how can i (make it up|fix|help))\b/,
+ R("green","Takes accountability",3,/\b(i was wrong|my (bad|fault)|that'?s on me|i understand\b|i'?m sorry (i|for|that i)|i apologi[sz]e|you'?re right|i hear you|i understand (why|how)|that'?s fair|i should(n'?t)? have|i'?ll do better|how can i (make it up|fix|help))\b/,
   "Owning mistakes without excuses is one of the strongest green flags there is."),
+ R("green","Willing to improve",3,rx("\\bnext time i'?ll\\b|\\bi'?ll (make sure|try to|work on|do better|be better|communicate|let (you|u) know when|text (you|u) (first|next time))|\\bi should(n'?t)?'?(ve| have) (communicated|told|texted|let)|\\bi wasn'?t trying to (make|hurt|ignore)|\\bthat wasn'?t my intention|\\bi didn'?t mean to (make|hurt)|\\bcan we talk (tonight|later|tomorrow|about it)|\\bi want to (hear|know) about (your|ur)|\\bhow can i (make|do)"),
+  "Owning a mistake AND saying what he'll do differently is what a healthy repair looks like. Everyone messes up; what matters is the follow-through."),
+ R("green","Gives context instead of excuses",2,rx("\\bi had (three |3 |two |2 |an? |my )?(exams?|tests?|shifts?|work|class|practice|a family thing|an emergency)|\\bbarely (looked at|touched|had) my phone|\\bmy (mom|dad|sister|brother|grandma|family) (was|is|needed)"),
+  "A real reason, offered openly along with an apology, is different from a vague excuse. Context matters."),
  R("green","Checks in on you",2,/\b(how (was|is) (your|ur) (day|exam|shift|class|night|work|test|interview)|did you (eat|get home|make it home)|text me when you get home|get home safe|how are you feeling|are you (ok|okay|alright)\??|i'?m (so )?proud of you|good luck|thinking (of|about) you|miss(ed)? you|i love you|love you|ily)\b/,
   "Caring about your day and your safety shows real interest in you as a person."),
  R("green","Makes real plans",2,/\b(let'?s (go|get|do|grab|see|try|plan|watch)|wanna (go|get|grab|see|come)|are you free|i'?ll pick you up|date night|book(ed)? (a|the) (table|reservation|tickets?)|this (weekend|friday|saturday|sunday)|tomorrow at|see you (tomorrow|tonight|at))\b/,
@@ -295,6 +328,9 @@ const RULES=[
  R("green","Compliments you",1,/\b(you'?re (so )?(beautiful|gorgeous|amazing|smart|talented|funny|cute|pretty|stunning)|you look (amazing|beautiful|good|cute|pretty|stunning|gorgeous))\b/,
   "Sweet words are nice. They count most when the actions match.")
 ];
+// weak signals only count if they repeat, or if a stronger flag in the same area backs them up
+const WEAK=new Set(["Interrogating your plans","Checking where you are","Convenient excuses for going missing","Late-night \"wyd\" energy","Non-committal answers","Denying without explaining","Vague about where they are or who with"]);
+RULES.forEach(r=>{if(WEAK.has(r.name))r.weak=true});
 // your side (gentle self-reflection)
 const MINE=[
  {name:"Asking for reassurance",re:/\b(are you mad( at me)?|did i do something|are we (ok|good|okay)|do you (still )?(like|love) me|what did i do|are you (bored|tired) of me|be honest)\b/,why:"Reassurance-seeking usually means you're feeling unsure in the relationship. That feeling is information, not a flaw."},
@@ -304,7 +340,8 @@ const MINE=[
 const DRY=new Set(["k","kk","ok","okay","ok.","lol","lmao","ya","ye","yea","yeah","yh","ight","aight","cool","nice","bet","sure","idk","mhm","hm","hmm","wbu","hbu","wyd","nm","nun","true","fr","same","oh","ohh","word","alr","alright","yup","yep","np","ok lol","lol ok","haha","ha","k.","nothing","nm u","n u","good","fine","nothing much","chillin","chilling","ok cool","lol ok","kk","ight bet"]);
 
 /* ================= PARSING ================= */
-const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g," ").trim();
+const SLANG=[[/\bu\b/g,"you"],[/\bur\b(?=\s+(so|such|literally|really|being|always|never|just|too|very|actually|honestly|crazy|insane|annoying|pathetic|dramatic|overreacting|exhausting|delusional|paranoid|a|an|not|lucky|making|starting|acting|lying|wrong|right|mine|perfect|beautiful|stupid|dumb|ugly|fat|clingy|needy|embarrassing|lowkey|kinda|the))/g,"you're"],[/\bur\b/g,"your"],[/\bu'?re\b/g,"you're"],[/\byoure\b/g,"you're"],[/\br\b/g,"are"],[/\by\b(?=\s+(are|r|is|did|do|would|cant|can't))/g,"why"],[/\bim\b/g,"i'm"],[/\bive\b/g,"i've"],[/\bits\b/g,"it's"],[/\bthats\b/g,"that's"],[/\bwhats\b/g,"what's"],[/\bwheres\b/g,"where's"],[/\bwhos\b/g,"who's"],[/\bshes\b/g,"she's"],[/\bhes\b/g,"he's"],[/\bdont\b/g,"don't"],[/\bcant\b/g,"can't"],[/\bwont\b/g,"won't"],[/\bdidnt\b/g,"didn't"],[/\bwasnt\b/g,"wasn't"],[/\bisnt\b/g,"isn't"],[/\bdoesnt\b/g,"doesn't"],[/\bshouldnt\b/g,"shouldn't"],[/\bwouldnt\b/g,"wouldn't"],[/\bcouldnt\b/g,"couldn't"],[/\bhavent\b/g,"haven't"],[/\barent\b/g,"aren't"],[/\bill\b(?=\s+(just|never|always|be|do|find|leave|make|show|post|text|call|let|see|kill|hurt|give|try|change))/g,"i'll"],[/\byoull\b/g,"you'll"],[/\btho\b/g,"though"],[/\bbc\b|\bcuz\b|\bcause\b/g,"because"],[/\bppl\b/g,"people"],[/\bpls\b|\bplz\b/g,"please"],[/\bsm\b/g,"so much"],[/\brn\b/g,"right now"],[/\bngl\b/g,"not gonna lie"],[/\btbh\b/g,"to be honest"],[/\bw\/(?=\s|$)/g,"with"],[/\bw\//g,"with "],[/\byour(?=\s+(so|such|literally|really|being|always|never|just|too|very|actually|honestly|crazy|insane|annoying|pathetic|dramatic|overreacting|exhausting|delusional|paranoid|not|lucky|making|starting|acting|lying|wrong|mine|perfect|stupid|dumb|ugly|clingy|needy|embarrassing|lowkey|kinda)\b)/g,"you're"],[/\byou are\b/g,"you're"],[/\bgf\b/g,"girlfriend"],[/\bbf\b/g,"boyfriend"]];
+const norm=s=>{let t=String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g," ").trim();for(const[a,b]of SLANG)t=t.replace(a,b);return t};
 const ME=new Set(["me","i","you","myself","mine","my","self","you (me)","sent"]);
 function parsePaste(text){
  const out=[];const labels=[];const nameL=norm($("name").value);
@@ -397,13 +434,18 @@ function analyze(){
  const mine=msgs.map((m,i)=>({...m,i,n:norm(m.text)})).filter(m=>m.who==="me");
  msgs.forEach(m=>m.hit=false);
  const found=[];const sums={};Object.keys(CATS).forEach(k=>sums[k]=0);let safety=false;
+ const redMsg=new Set();for(const r of RULES)if(r.cat!=="green"&&!r.count)for(const m of them)if(r.re.test(m.n))redMsg.add(m.i);
  for(const r of RULES){const hits=[];let cnt=0;
-  for(const m of them){const g=new RegExp(r.re.source,"g");const all=m.n.match(g);if(all){cnt+=r.count?all.length:1;hits.push(m)}}
+  for(const m of them){if(r.cat==="green"&&redMsg.has(m.i))continue;const g=new RegExp(r.re.source,"g");const all=m.n.match(g);if(all){cnt+=r.count?all.length:1;hits.push(m)}}
   if(!hits.length)continue;
-  if(r.count&&cnt<3)continue; // "she/her" only matters when it keeps coming up
+  if(r.count&&cnt<3)continue;
+  if(r.weak&&cnt<2&&!RULES.some(o=>o!==r&&!o.weak&&o.cat===r.cat&&!o.count&&them.some(m=>o.re.test(m.n))))continue; // "she/her" only matters when it keeps coming up
   const score=r.w*(1+0.5*Math.min(cnt-1,4));sums[r.cat]+=score;if(r.safety)safety=true;
   if(r.cat!=="green")hits.forEach(m=>msgs[m.i].hit=true);
   found.push({...r,cnt,quotes:hits.slice(0,3).map(m=>m.text),score})}
+ // context from your side: you said it's moving fast
+ const fastCue=mine.some(m=>/\b(only (been )?(talking|known each other|dating)|just met|(a little|kinda|kind of|so|too|really) fast|slow (down|it down)|take (our|it|things) (time|slow)|get to know (you|u|each other)|you don'?t (even )?know (me|my))\b/.test(m.n));
+ if(fastCue)for(const f of found)if(["Love bombing","Moving way too fast","Pressure to commit","Unrealistic promises"].includes(f.name)){sums[f.cat]+=f.score*0.6;f.score*=1.6;f.why+=" You said yourself it's moving fast, so trust that instinct."}
  // stats
  const words=a=>a.reduce((s,m)=>s+m.n.split(" ").filter(Boolean).length,0);
  const st={tN:them.length,mN:mine.length,tW:words(them),mW:words(mine),
@@ -444,7 +486,7 @@ function analyze(){
  const yours=[];for(const r of MINE){const h=mine.filter(m=>r.re.test(m.n));if(h.length)yours.push({...r,cnt:h.length,quotes:h.slice(0,2).map(m=>m.text)})}
  if(st.mChase)yours.push({name:"Triple texting with no reply",cnt:st.mChase,quotes:[],why:`${st.mChase} time${st.mChase>1?"s":""} you sent 3+ messages in a row before he answered. Not wrong at all, but notice if you're always the one reaching.`});
  const yAnx=sat(yours.reduce((s,y)=>s+y.cnt*2,0),6);
- return {found,cs,red,safety,st,horse,att:{avoid,anx,secure},yours,yAnx,avgT,avgM,low:st.tN<6||st.tW<40}}
+ return {found,cs,red,safety,st,horse,att:{avoid,anx,secure},yours,yAnx,avgT,avgM,low:st.tN<4||st.tW<25}}
 
 /* ================= RESULTS UI ================= */
 const LEVELS=[[80,"Run, bestie","#d7263d","Multiple serious red flags."],[60,"Red flag","#e0453f","There are real warning signs here."],[40,"Proceed with caution","#e0a83c","Some yellow flags worth watching."],[20,"Beige flag","#c9ad8f","Mostly neutral, with a couple of things to notice."],[0,"Green flag","#5c9e6e","Nothing concerning stands out in these messages."]];
@@ -466,8 +508,12 @@ function render(r){
  const good=r.found.filter(f=>f.cat==="green").sort((a,b)=>b.score-a.score);
  const topCats=Object.keys(CATS).filter(k=>k!=="green"&&r.cs[k]>=25).sort((a,b)=>r.cs[b]-r.cs[a]);
  let sum=L[3];
- if(topCats.length)sum+=` The strongest pattern is <b>${CATS[topCats[0]].name.toLowerCase()}</b>${topCats[1]?`, followed by <b>${CATS[topCats[1]].name.toLowerCase()}</b>`:""}.`;
- if(good.length)sum+=` On the bright side, ${nm} also shows ${good.slice(0,2).map(g=>g.name.toLowerCase()).join(" and ")}.`;
+ const andJoin=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+ if(bad.length)sum+=` The biggest signs: <b>${andJoin(bad.slice(0,3).map(f=>esc(f.name.replace(/"/g,"")).toLowerCase()))}</b>.`;
+ const has=n=>good.some(g=>g.name===n);
+ if(r.red<20&&(has("Takes accountability")||has("Willing to improve"))&&msgs.some(m=>m.who==="me"&&/\b(ignored|why didn'?t you|you could'?ve|you forgot|felt hurt|upset)\b/i.test(m.text)))
+  sum=`This looks like a communication mistake that ${nm==="him"?"he":nm} handled well, not a red flag. He ${[has("Gives context instead of excuses")&&"gave real context",has("Takes accountability")&&"took accountability",has("Willing to improve")&&"said what he'll do differently"].filter(Boolean).reduce((a,x,i,arr)=>a+(i===0?"":i===arr.length-1?", and ":", ")+x,"")}. That's what a healthy repair looks like. Everyone messes up sometimes; what matters is whether the follow-through matches.`;
+ else if(good.length)sum+=` On the bright side, there ${good.length>1?"are green flags too":"is a green flag too"}: ${good.slice(0,3).map(g=>g.name.toLowerCase()).join(", ")}.`;
  if(r.low)sum+=` <i>There isn't much of ${nms} side here yet, so treat this as a first impression and add more messages for a sharper read.</i>`;
  let h=`<div class="card"><div class="verdict"><div class="flag" style="background:${L[2]}22">${flagSVG(L[2])}</div><div><p class="vt" style="color:${L[2]}">${L[1]}</p><div class="vs">Red flag score ${r.red}/100 · based on ${r.st.tN} of ${nms} messages</div><p class="vsum">${sum}</p></div></div></div>`;
  if(r.safety)h+=`<div class="card safe"><h3>Your safety comes first</h3><p class="note" style="margin:0 0 8px">Some messages include threats. That's abuse, not a normal fight. Save the screenshots somewhere safe and talk to someone you trust.</p><ul class="tips"><li><b>Ontario:</b> Assaulted Women's Helpline, 24/7, free and confidential: 1-866-863-0511, or #SAFE (#7233) on Rogers, Bell, Telus and Fido</li><li><b>US:</b> love is respect: text LOVEIS to 22522 or call 1-866-331-9474</li><li>In immediate danger, call 911.</li></ul></div>`;
